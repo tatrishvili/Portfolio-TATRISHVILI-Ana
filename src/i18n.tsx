@@ -9,6 +9,8 @@ const fr = {
     level: "Niveau",
     jumpTo: "Aller au niveau",
     pin: "C'est moi !",
+    // computer: Ana's label changes with the level she is on (Départ → Contact)
+    pinHints: ["Fais défiler, je te guide !", "Mon CV est dans la carte", "Survole un logo pour son nom", "Clique sur un médaillon !", "Laisse-moi un message !"],
     bubble: "Bienvenue dans mon univers !",
     l0: {
       badge: "Départ · Fiche perso",
@@ -266,6 +268,7 @@ const en: typeof fr = {
     level: "Level",
     jumpTo: "Go to level",
     pin: "That's me!",
+    pinHints: ["Scroll down, I'll guide you!", "My CV is in the card", "Hover a logo to see its name", "Click a medallion!", "Leave me a message!"],
     bubble: "Welcome to my world!",
     l0: {
       badge: "Start · Character sheet",

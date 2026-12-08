@@ -17,7 +17,7 @@ const BOX = { x: 0, y: 0, w: WORLD.w, h: WORLD.h };
  *   2. Ana's drawings (WebP images) placed with percentages, the portal swirl on top of the portal
  *   3. HTML on top: medallion links, name tags, the glass cards, the avatar pin
  */
-export default function WorldMap({ visited, onJump }: { visited: number; onJump: (level: number) => void }) {
+export default function WorldMap({ level, visited, onJump }: { level: number; visited: number; onJump: (level: number) => void }) {
   const { lang, t } = useI18n();
   const worldRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
@@ -97,10 +97,13 @@ export default function WorldMap({ visited, onJump }: { visited: number; onJump:
   // Card position. The « Mes projets » card slides next to the hovered medallion so the preview
   // is always on screen (for the lower ones — 04, 05, 06 — it moves down to the right edge).
   const cardBox = (lvl: number, c: { x: number; y: number; w: number }) => {
+    // the cards are drawn a bit smaller than in Figma (see .map-world .map-card in map.css): each one
+    // shrinks toward its own side of the screen, so the islands in the middle get more room
+    const side = c.x < WORLD.w / 2 ? "left center" : "right center";
     if (lvl === 3 && hovered && hovered.y > 3000) {
-      return { left: px(1110), top: py(hovered.y - 60), width: px(310) };
+      return { left: px(1110), top: py(hovered.y - 60), width: px(310), transformOrigin: "right center" };
     }
-    return { left: px(c.x), top: py(c.y), width: px(c.w) };
+    return { left: px(c.x), top: py(c.y), width: px(c.w), transformOrigin: side };
   };
 
   return (
@@ -230,7 +233,8 @@ export default function WorldMap({ visited, onJump }: { visited: number; onJump:
       <span ref={ringRef} className="land-ring" style={{ left: px(PATH_START[0]), top: py(PATH_START[1]) }} aria-hidden />
       <div ref={pinRef} className="map-pin map-pin-free" aria-hidden>
         <span ref={pinBodyRef} className="map-pin-body">
-          <span className="map-pin-label">{t.map.pin}</span>
+          {/* a tip for the level you are on (it changes as Ana reaches the next level) */}
+          <span key={`${level}-${lang}`} className="map-pin-label map-pin-hint">{t.map.pinHints[level] ?? t.map.pin}</span>
           <span className="map-pin-disc"><img src={asset("map/ana-icon.webp")} alt="" /></span>
           <span className="map-pin-tip" />
         </span>

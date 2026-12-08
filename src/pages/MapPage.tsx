@@ -68,7 +68,7 @@ export default function MapPage() {
   return (
     <div className="min-h-full bg-map">
       <Hud level={level} visited={visited} onJump={jump} />
-      <main>{desktop ? <WorldMap visited={visited} onJump={jump} /> : <MobileMap onJump={jump} />}</main>
+      <main>{desktop ? <WorldMap level={level} visited={visited} onJump={jump} /> : <MobileMap onJump={jump} />}</main>
     </div>
   );
 }

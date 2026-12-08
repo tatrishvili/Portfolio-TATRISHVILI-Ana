@@ -188,6 +188,11 @@
   font-weight: 800;
   white-space: nowrap;
 }
+/* a new tip pops in (only a movement: the intro still controls when the label is visible) */
+.map-pin-hint { animation: pin-hint-in 0.35s ease-out; }
+@keyframes pin-hint-in { from { transform: translateY(5px) scale(0.85); } to { transform: none; } }
+/* computer: the glass cards a little smaller than the Figma frame, so the islands breathe */
+.map-world .map-card { scale: 0.86; }
 .map-pin-disc {
   display: grid;
   place-items: center;
