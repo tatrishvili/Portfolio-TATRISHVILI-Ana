@@ -17,8 +17,8 @@ export default function Hud({ level, visited = -1, onJump, track }: { level?: nu
   return (
     <header className={`hud ${track ? "hud-track" : ""}`}>
       <Link to="/" aria-label={t.hud.home} className="flex items-center gap-2">
-        <img src={asset("map/ana-icon.webp")} alt="" className="h-10 w-auto sm:h-11" />
-        <span className="font-display text-2xl font-extrabold text-arctic sm:text-3xl">
+        <img src={asset("map/ana-icon.webp")} alt="" className="h-8 w-auto sm:h-9" />
+        <span className="font-display text-xl font-extrabold text-arctic sm:text-2xl">
           Ana<span className="text-amber">.</span>
         </span>
       </Link>

@@ -33,6 +33,7 @@
   padding: 0.75rem clamp(0.75rem, 3vw, 2.5rem);
   background: linear-gradient(180deg, rgb(2 13 41 / 0.95), rgb(2 13 41 / 0));
 }
+
 .xp-seg {
   display: block;
   width: 2.6rem;
@@ -744,7 +745,7 @@
   color: var(--color-arctic);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.72rem;
+  font-size: 0.8125rem; /* 13 px: small labels never under 12 px */
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -949,7 +950,7 @@
 
 /* ---------- hero ---------- */
 .csx-crumbs { position: relative; z-index: 2; display: flex; gap: 0.6rem; padding-inline: 16px; font-size: 14px; font-weight: 700; color: #AFC3E0; }
-.csx-crumbs a { color: #8FB4FF; text-underline-offset: 3px; }
+.csx-crumbs a { display: inline-block; padding-block: 2px; color: #8FB4FF; text-underline-offset: 3px; } /* at least 24 px tall to tap */
 .csx-crumbs a:hover { text-decoration: underline; }
 .csx-crumbs [aria-current] { color: var(--color-arctic); }
 .csx-hero { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 30px; margin-top: 18px; }
@@ -998,9 +999,7 @@
 .csx-tile-box.is-small .csx-tile { width: 75%; }
 .csx-tile { width: 100%; height: auto; filter: drop-shadow(0 0 10px rgb(30 59 110 / 0.45)) saturate(0.75) brightness(0.85); transition: filter 0.6s; }
 .csx-tile.is-on { filter: drop-shadow(0 0 14px rgb(244 248 255 / 0.5)); }
-.csx-trophy { position: absolute; left: 50%; bottom: 50%; width: 64%; height: auto; transform: translateX(-50%); transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
-/* Ana arrives on the last tile → the trophy slides right so she can stand next to it */
-.csx-tile-box.has-ana .csx-trophy { transform: translateX(-8%); }
+.csx-trophy { position: absolute; left: 50%; bottom: 50%; width: 64%; height: auto; transform: translateX(-50%); }
 
 .csx-card {
   position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; width: calc(100% - 32px); margin-inline: 16px; padding: 26px 22px;
@@ -1082,22 +1081,30 @@
   .csx-main { padding-top: 140px; }
   .csx-crumbs { padding-inline: 0; margin-left: 9%; }
   .csx-hero { display: block; margin-top: 38px; }
-  .csx-med { position: absolute; left: 80.5%; top: 42px; width: 250px; height: 250px; margin: 0; transform: translateX(-50%); }
-  .csx-hero-card { width: 59%; margin-left: 6.7%; min-height: 520px; padding: 44px 48px; border-radius: 44px; gap: 18px; justify-content: center; }
+  /* the project's title card: standard sizes like the map cards (it no longer grows with the screen) */
+  .csx-med { position: absolute; left: 74%; top: 30px; width: 230px; height: 230px; margin: 0; transform: translateX(-50%); }
+  .csx-hero-card { width: min(46%, 640px); margin-left: 6.7%; padding: clamp(24px, 2.4vw, 36px) clamp(26px, 2.6vw, 40px); border-radius: 36px; gap: 16px; justify-content: center; }
   .csx-med-disc { border-width: 8px; }
-  .csx-title { font-size: clamp(56px, 5.6vw, 80px); line-height: 1.05; }
-  .csx-lead { font-size: 21px; line-height: 1.55; }
-  .csx-hero-btns { flex-direction: row; flex-wrap: wrap; margin-top: 12px; }
+  .csx-title { font-size: clamp(36px, 3.6vw, 56px); line-height: 1.05; }
+  .csx-lead { font-size: 18px; line-height: 1.6; }
+  .csx-object { width: 48px; height: 48px; border-radius: 16px; }
+  .csx-obj-logo { width: 36px; height: 36px; }
+  .csx-hero-btns { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
 
   .csx-row { margin-top: var(--mt); }
   .csx-zone { position: absolute; z-index: 1; left: var(--tx); top: 44%; width: 160px; height: 126px; transform: translate(-50%, -50%); }
   .csx-zone.is-ana, .csx-zone.is-end { height: 126px; }
   .csx-tile-box, .csx-zone.is-ana .csx-tile-box, .csx-zone.is-end .csx-tile-box { left: 0; top: 0; width: 100%; height: 100%; transform: none; }
-  .csx-card { width: var(--w); margin-left: var(--l); margin-right: 0; padding: 32px; border-radius: 36px; gap: 14px; }
-  .csx-h2 { font-size: 30px; line-height: 1.1; }
-  .csx-text { font-size: 18px; }
-  .csx-quests li { font-size: 16.5px; }
-  .csx-xp { font-size: 18px; }
+  /* step cards: standard sizes and a maximum width (they no longer grow with the screen);
+     cards on the right keep their distance from the right edge */
+  /* max width follows the window: about half of it (a laptop with Windows at 125–150 % has a page only ~1280 px wide) */
+  .csx-card { width: var(--w); max-width: min(720px, 48vw); margin-left: var(--l); margin-right: 0; padding: clamp(22px, 2vw, 28px) clamp(24px, 2.2vw, 32px); border-radius: 32px; gap: 12px; }
+  .csx-row.is-right .csx-card { margin-left: auto; margin-right: var(--r); }
+  .csx-card-3.has-screens { max-width: min(880px, 60vw); }
+  .csx-h2 { font-size: clamp(22px, 1.8vw, 26px); line-height: 1.15; }
+  .csx-text { font-size: 16px; line-height: 1.6; }
+  .csx-quests li { font-size: 16px; }
+  .csx-xp { font-size: 16px; }
 
   .csx-card-3.has-screens { display: grid; grid-template-columns: 1fr 400px; grid-template-areas: "text screens" "skills screens"; gap: 14px 36px; align-items: start; }
   .csx-card-3.has-screens .csx-col-text { grid-area: text; }
@@ -1107,9 +1114,13 @@
 
   .csx-row-end { margin-top: 214px; }
   .csx-row-end .csx-zone { left: 50%; top: -46px; }
-  .csx-end { flex-direction: row; text-align: left; width: min(900px, 62.5%); margin-inline: auto; padding: 24px 32px; gap: 24px; }
+  /* the end-of-path card: compact (one short line of text + the button) */
+  .csx-end { flex-direction: row; text-align: left; width: min(640px, 50vw); margin-inline: auto; padding: 18px 24px; gap: 18px; }
+  .csx-end-disc { width: 56px; height: 56px; border-width: 2px; }
+  .csx-end .csx-btn-cream { padding: 10px 18px; font-size: 15px; flex: none; }
+  .csx-end .csx-kicker { font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; } /* 12 px = smallest size we allow */
   .csx-end-text { flex: 1; }
-  .csx-end-title { font-size: 34px; }
+  .csx-end-title { font-size: clamp(18px, 1.5vw, 20px); }
   .csx-foot { margin-top: 50px; }
 
   .csx-pin { width: 76px; height: 76px; border-width: 4px; }
@@ -1159,3 +1170,13 @@
 .map-world .map-pin-disc { width: clamp(3.25rem, 4.2cqw, 4.25rem); border-width: 3px; box-shadow: 0 0 20px #F369D5; }
 .map-world .map-pin-tip { border-width: 8px; border-top-width: 10px; }
 .map-world .map-pin-label { font-size: 0.8125rem; padding: 0.15rem 0.65rem; }
+
+/* ==================================================================
+   Accessibility (WCAG 2.2 « target size »): every clickable thing is at least 24 × 24 px.
+   The level / step bars stay thin on screen; an invisible zone around each one makes it
+   easier to hit (nothing changes visually).
+   ================================================================== */
+.xp-seg, .step-seg { position: relative; }
+.xp-seg::after, .step-seg::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 28px; transform: translateY(-50%); }
+/* narrow computer windows: the end card's label may wrap again (never under the button) */
+@media (min-width: 1024px) and (max-width: 1199px) { .csx-end .csx-kicker { white-space: normal; } }
