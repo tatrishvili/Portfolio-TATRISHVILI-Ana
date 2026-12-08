@@ -248,7 +248,9 @@ export default function CaseStudyPage() {
       }
       return best;
     };
-    const cps = geo.tiles.map((p) => ({ y: p.y, l: nearestLength(p.x, p.y) }));
+    // Her walk stops on the 5th step tile: the last tile (arrival) belongs to the trophy alone,
+    // as in the Figma design « Final2 » — she doesn't stand on it or push it aside.
+    const cps = geo.tiles.slice(0, 5).map((p) => ({ y: p.y, l: nearestLength(p.x, p.y) }));
     const last = cps[cps.length - 1];
     // On each tile she stops for a short stretch of scroll (STAY px above and below it) to say her line.
     // It stays short: the tiles zigzag across the whole page, so every pixel of scroll spent standing
@@ -257,9 +259,8 @@ export default function CaseStudyPage() {
     // Between two tiles she speeds up gently, walks, then slows down as she reaches the next tile
     // (half "smoothstep" curve, half straight line → soft start and stop, but never too fast in the middle).
     const ease = (u: number) => 0.4 * u + 0.6 * u * u * (3 - 2 * u);
-    // `endY` = the furthest the scroll line can go (bottom of the page). The last tile sits close to the
-    // bottom, so on short screens the page can't scroll far enough to reach it: her last stretch is
-    // squeezed so she always arrives when you reach the bottom (instead of stopping halfway, on the trophy).
+    // `endY` = the furthest the scroll line can go (bottom of the page). If the page can't scroll far
+    // enough to reach her last tile, her last stretch is squeezed so she still arrives at the bottom.
     const lengthForY = (y: number, endY: number) => {
       if (y <= cps[0].y + STAY) return cps[0].l; // she waits on tile 1 until you scroll past it
       for (let k = 1; k < cps.length; k++) {
@@ -277,18 +278,11 @@ export default function CaseStudyPage() {
     // font arriving…): she carries on from where she is instead of jumping.
     let target = 0, raf = 0, near: number | null | undefined;
     // move her with `transform` (the GPU just slides her, no page re-layout = smoother)
-    // On the last tile there is the trophy: instead of standing ON it, Ana steps to its left side
-    // during the last bit of the path, and the trophy makes room by sliding a little to the right.
-    const endBox = tileRefs.current[5];
-    const SIDE = 120; // path length over which she steps aside
     const place = (l: number) => {
       const p = path.getPointAtLength(l);
-      const u = Math.min(Math.max((l - (last.l - SIDE)) / SIDE, 0), 1);
-      const dx = -48 * u * u * (3 - 2 * u);
-      endBox?.classList.toggle("has-ana", u > 0.5);
-      ana.style.transform = `translate3d(${(p.x + dx).toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, calc(-100% - var(--ana-dy)))`;
+      ana.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, calc(-100% - var(--ana-dy)))`;
       // close to a step tile → she stops and talks; between two tiles the bubble hides while she walks
-      const i = cps.findIndex((c, k) => k < cps.length - 1 && Math.abs(l - c.l) < 12);
+      const i = cps.findIndex((c) => Math.abs(l - c.l) < 12);
       const n = i < 0 ? null : i;
       if (n !== near) { near = n; setAnaNear(n); } // only tell React when it changes (not every frame)
     };
@@ -337,6 +331,7 @@ export default function CaseStudyPage() {
   const rowStyle = (i: number) => ({
     "--c": STEP_C[i], "--glow": GLOW[i],
     "--l": pc(PLACE[i].l), "--w": pc(PLACE[i].w), "--tx": pc(PLACE[i].tx), "--mt": `${PLACE[i].mt}px`,
+    "--r": pc(1440 - PLACE[i].l - PLACE[i].w), // space on the right (right-hand cards stay against it)
   }) as CSSProperties;
 
   const zone = (i: number, extra?: ReactNode) => (

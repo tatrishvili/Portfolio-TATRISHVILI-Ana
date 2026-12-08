@@ -224,8 +224,8 @@ export function LevelContent({ level, onJump }: { level: number; onJump: (level:
           </p>
           <ContactForm />
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-arctic">
-            <a className="underline-offset-4 hover:underline" href="mailto:anatatrishvili78@gmail.com">anatatrishvili78@gmail.com</a>
-            <a className="underline-offset-4 hover:underline" href="https://github.com/tatrishvili" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="inline-block py-0.5 underline-offset-4 hover:underline" href="mailto:anatatrishvili78@gmail.com">anatatrishvili78@gmail.com</a>
+            <a className="inline-block py-0.5 underline-offset-4 hover:underline" href="https://github.com/tatrishvili" target="_blank" rel="noreferrer">GitHub</a>
           </p>
         </>
       );

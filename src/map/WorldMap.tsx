@@ -100,7 +100,8 @@ export default function WorldMap({ level, visited, onJump }: { level: number; vi
     // Cards have a maximum width in rem (standard text sizes, see the end of map.css), so on big screens
     // they don't grow with the map. Right-hand cards are anchored by their right edge: if they get
     // narrower, they stay against the side of the screen and the islands in the middle keep their room.
-    const maxWidth = lvl === 3 ? "24rem" : lvl === 2 ? "36rem" : "32rem";
+    // …and on smaller laptop screens (≈1280 px wide with Windows at 125–150 %) a share of the window
+    const maxWidth = lvl === 3 ? "min(24rem, 28vw)" : lvl === 2 ? "min(36rem, 42vw)" : "min(32rem, 38vw)";
     const right = (x: number, w: number) => px(WORLD.w - (x + w));
     if (lvl === 3 && hovered && hovered.y > 3000) {
       return { right: right(1110, 310), top: py(hovered.y - 60), width: px(310), maxWidth };

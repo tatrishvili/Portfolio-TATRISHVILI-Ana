@@ -57,6 +57,19 @@ h3 {
   color: var(--color-arctic);
 }
 
+/* Everything you can click shows the hand cursor. (Tailwind v4 gives <button> the plain arrow by
+   default, so buttons like « Mon CV » glowed on hover but didn't look clickable.) */
+button:not(:disabled),
+[role="button"],
+summary,
+label[for],
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
 /* visible keyboard focus everywhere, in Neon Sky */
 :focus-visible {
   outline: 2px solid var(--color-sky);
