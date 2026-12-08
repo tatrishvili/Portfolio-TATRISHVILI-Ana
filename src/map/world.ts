@@ -109,7 +109,7 @@ export const CARDS: Record<number, { x: number; y: number; w: number }> = {
   0: { x: 98, y: 229, w: 600 },
   1: { x: 780, y: 1150, w: 600 },
   2: { x: 69, y: 1869, w: 611 },
-  3: { x: 988, y: 2648, w: 380 },
+  3: { x: 988, y: 2560, w: 380 },
   4: { x: 67, y: 3739, w: 540 },
 };
 

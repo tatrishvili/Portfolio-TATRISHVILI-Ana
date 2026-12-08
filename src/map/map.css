@@ -191,8 +191,6 @@
 /* a new tip pops in (only a movement: the intro still controls when the label is visible) */
 .map-pin-hint { animation: pin-hint-in 0.35s ease-out; }
 @keyframes pin-hint-in { from { transform: translateY(5px) scale(0.85); } to { transform: none; } }
-/* computer: the glass cards a little smaller than the Figma frame, so the islands breathe */
-.map-world .map-card { scale: 0.86; }
 .map-pin-disc {
   display: grid;
   place-items: center;
@@ -360,8 +358,10 @@
 .is-clicked .med { animation: med-press 0.42s ease-out forwards; }
 .is-clicked .med-sparks i { animation: spark 0.5s ease-out forwards; }
 
-.tower-label { z-index: 13; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
-.tower-label.is-active { border-color: var(--color-amber); box-shadow: 0 0 14px -2px var(--color-amber); transform: translateY(-2px); }
+.tower-label { z-index: 13; transition: opacity 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+/* hovered project: its name tag fades out (the preview card already shows the name, and the tag
+   would sit on top of the card). It stays hoverable/clickable, it is only invisible. */
+.tower-label.is-active { opacity: 0; }
 
 @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
 .preview-pop { position: absolute; z-index: 20; animation: pop-in 0.25s ease-out; }
@@ -429,14 +429,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.5rem, 4vh, 2.5rem);
+  gap: clamp(1rem, 3.5svh, 2.5rem);
   min-height: 100svh;
-  padding: 6.5rem 1rem 1.25rem;
+  padding: clamp(5rem, 13svh, 6.5rem) 1rem 1.25rem;
   container-type: inline-size;
 }
 
 /* 4 · asteroid · 4 */
-.nf-hero { --hs: clamp(8.5rem, 30vw, 18.75rem); /* size of the 404 */ position: relative; display: flex; align-items: center; justify-content: center; font-size: var(--hs); }
+.nf-hero { --hs: min(clamp(8.5rem, 30vw, 18.75rem), 27svh); /* size of the 404 (never taller than ~1/4 of the screen, so the card fits too) */ position: relative; display: flex; align-items: center; justify-content: center; font-size: var(--hs); }
 .nf-digit {
   font-family: var(--font-display);
   font-weight: 800;
@@ -468,7 +468,7 @@
 .nf-foot { margin-top: auto; font-size: 0.85rem; font-weight: 700; color: var(--color-ice); text-align: center; }
 
 @media (max-width: 640px) {
-  .nf-main { padding-top: 7.5rem; }
+  .nf-main { padding-top: 8.5rem; } /* room for Ana above the 404, under the top bar */
   .nf-pin { right: calc(var(--hs) * -0.1); top: calc(var(--hs) * -0.5); } /* above the second 4, not on it */
   .nf-pin .map-pin-disc { width: 3rem; border-width: 3px; }
   .nf-shard { right: -0.2em; }
@@ -1133,3 +1133,29 @@
 @media (prefers-reduced-motion: reduce) {
   .map-asteroid, .map-purple-star { animation: none; }
 }
+
+/* ==================================================================
+   Computer map: standard, readable sizes (they no longer grow with the screen width).
+   Body text 16 px, small labels at least 13 px, buttons and skill logos at least 44 px
+   (WCAG target size), cards narrower so the islands breathe. Mobile (.map-mobile) is untouched.
+   ================================================================== */
+.map-world .map-card { gap: 0.85rem; padding: clamp(1.5rem, 2.2cqw, 2rem); border-radius: 32px; }
+.map-world .map-h1 { font-size: clamp(2.75rem, 4.4cqw, 4rem); }
+.map-world .map-h2 { font-size: clamp(2rem, 2.8cqw, 2.75rem); }
+.map-world .map-h2s { font-size: clamp(1.75rem, 2.4cqw, 2.25rem); }
+.map-world .map-h3x { font-size: clamp(1.75rem, 2.4cqw, 2.25rem); }
+.map-world .map-h3 { font-size: 1.375rem; }
+.map-world .map-hello { font-size: 1.25rem; }
+.map-world .map-role { font-size: 1.125rem; }
+.map-world .map-text { font-size: 1rem; line-height: 1.6; }
+.map-world .map-text.text-sm { font-size: 0.9375rem; }
+.map-world .level-chip,
+.map-world .map-section { font-size: 0.8125rem; }
+.map-world .neon-btn { min-height: 44px; padding: 0.65rem 1.25rem; font-size: 1rem; }
+.map-world .skill-slot { width: 48px; }
+.map-world .polaroid img { width: 104px; }
+.map-world .tower-label { font-size: 0.8125rem; }
+/* Ana's pin: smaller, and her tip easier to read */
+.map-world .map-pin-disc { width: clamp(3.25rem, 4.2cqw, 4.25rem); border-width: 3px; box-shadow: 0 0 20px #F369D5; }
+.map-world .map-pin-tip { border-width: 8px; border-top-width: 10px; }
+.map-world .map-pin-label { font-size: 0.8125rem; padding: 0.15rem 0.65rem; }

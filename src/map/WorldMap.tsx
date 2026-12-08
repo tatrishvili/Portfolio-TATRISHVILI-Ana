@@ -97,13 +97,16 @@ export default function WorldMap({ level, visited, onJump }: { level: number; vi
   // Card position. The « Mes projets » card slides next to the hovered medallion so the preview
   // is always on screen (for the lower ones — 04, 05, 06 — it moves down to the right edge).
   const cardBox = (lvl: number, c: { x: number; y: number; w: number }) => {
-    // the cards are drawn a bit smaller than in Figma (see .map-world .map-card in map.css): each one
-    // shrinks toward its own side of the screen, so the islands in the middle get more room
-    const side = c.x < WORLD.w / 2 ? "left center" : "right center";
+    // Cards have a maximum width in rem (standard text sizes, see the end of map.css), so on big screens
+    // they don't grow with the map. Right-hand cards are anchored by their right edge: if they get
+    // narrower, they stay against the side of the screen and the islands in the middle keep their room.
+    const maxWidth = lvl === 3 ? "24rem" : lvl === 2 ? "36rem" : "32rem";
+    const right = (x: number, w: number) => px(WORLD.w - (x + w));
     if (lvl === 3 && hovered && hovered.y > 3000) {
-      return { left: px(1110), top: py(hovered.y - 60), width: px(310), transformOrigin: "right center" };
+      return { right: right(1110, 310), top: py(hovered.y - 60), width: px(310), maxWidth };
     }
-    return { left: px(c.x), top: py(c.y), width: px(c.w), transformOrigin: side };
+    if (c.x >= WORLD.w / 2) return { right: right(c.x, c.w), top: py(c.y), width: px(c.w), maxWidth };
+    return { left: px(c.x), top: py(c.y), width: px(c.w), maxWidth };
   };
 
   return (
