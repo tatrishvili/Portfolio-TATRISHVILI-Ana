@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { readMapMemory, saveMapMemory } from "../lib/mapMemory";
 import { useMinWidth } from "../lib/useMinWidth";
 import Hud from "../components/Hud";
 import MobileMap from "../map/MobileMap";
@@ -14,7 +15,32 @@ import { scrollToCenter, startSmoothScroll } from "../lib/smoothScroll";
 export default function MapPage() {
   const desktop = useMinWidth(1024);
   const [level, setLevel] = useState(0);
-  const [visited, setVisited] = useState(0);
+  // levels already visited in this visit stay lit when coming back from a project page
+  const [visited, setVisited] = useState(() => readMapMemory()?.visited ?? 0);
+  const visitedRef = useRef(visited);
+  visitedRef.current = visited;
+
+  // Coming back from a project page: put the visitor back where they were, BEFORE Ana's pin
+  // measures the scroll (layout effects run before the map's own effects) → she is already there,
+  // instead of walking the whole path again. A "/#level-3" link wins (it asks for a precise level).
+  useLayoutEffect(() => {
+    const m = readMapMemory();
+    if (!m || m.desktop !== desktop || /^#level-\d$/.test(window.location.hash)) return;
+    const h = document.documentElement.scrollHeight;
+    window.scrollTo(0, Math.round(m.y * (h / m.h))); // same spot even if the window was resized
+  }, [desktop]);
+
+  // remember the position while scrolling (not when leaving: by then the page below has already changed)
+  useEffect(() => {
+    let raf = 0;
+    const save = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => saveMapMemory({ y: window.scrollY, h: document.documentElement.scrollHeight, desktop, visited: visitedRef.current }));
+    };
+    save();
+    window.addEventListener("scroll", save, { passive: true });
+    return () => { window.removeEventListener("scroll", save); cancelAnimationFrame(raf); };
+  }, [desktop, visited]);
 
   // watch the six cards: the one crossing the middle of the screen is the current level
   useEffect(() => {

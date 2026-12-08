@@ -84,7 +84,8 @@ function StartScene() {
   const [stage0] = useState<IntroStage>(() => (shouldPlayIntro() ? "wait" : "idle"));
   useEffect(() => {
     const scene = sceneRef.current, body = bodyRef.current;
-    if (!scene || !body || !shouldPlayIntro()) return;
+    if (!scene || !body || stage0 !== "wait") return; // decided once, when the map opened
+
     return runIntro(body, ringRef.current, () => scene.getBoundingClientRect().width / START_BOX.w, (s) => { scene.dataset.intro = s; });
   }, []);
   const left = `${((PATH_START[0] - START_BOX.x) / START_BOX.w) * 100}%`, top = `${((PATH_START[1] - START_BOX.y) / START_BOX.h) * 100}%`;

@@ -405,51 +405,78 @@
 .trail-link:focus-visible .trail-label { outline: 3px solid var(--color-sky); outline-offset: 3px; }
 .trail-link:active .med { transform: scale(0.94); }
 
-/* ---------- 404 « Zone inconnue » ---------- */
+/* ---------- 404 « Perdue dans l'espace » (Figma: "Proposition · 404 — astéroïde") ---------- */
 .nf-page {
   position: relative;
   min-height: 100svh;
   overflow: hidden;
-  background: linear-gradient(180deg, #020a1e 0%, #01061a 60%, #030519 100%);
+  background:
+    radial-gradient(ellipse 45% 32% at 50% 26%, rgb(168 85 247 / 0.34), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 16% 86%, rgb(243 105 213 / 0.16), transparent 70%),
+    radial-gradient(ellipse 32% 30% at 88% 70%, rgb(45 75 216 / 0.3), transparent 70%),
+    linear-gradient(180deg, #020A1E 0%, #0A0828 60%, #140733 100%);
 }
-.nf-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nf-deco { position: absolute; inset: 0; pointer-events: none; }
+.nf-star { position: absolute; height: auto; animation: twinkle 3.2s ease-in-out infinite; filter: drop-shadow(0 0 8px rgb(197 46 255 / 0.75)); }
+.nf-star.is-gold { filter: drop-shadow(0 0 8px rgb(255 224 102 / 0.7)); }
+/* the broken path, bottom left */
+.nf-path { position: absolute; left: 0; bottom: 0; width: min(430px, 62vw); height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgb(168 85 247 / 0.7)); }
+.nf-dot { animation: twinkle 2.4s ease-in-out infinite; }
+
 .nf-main {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
   min-height: 100svh;
-  padding: 6.5rem 1rem 0;
+  padding: 6.5rem 1rem 1.25rem;
   container-type: inline-size;
 }
-.nf-404 {
+
+/* 4 · asteroid · 4 */
+.nf-hero { --hs: clamp(8.5rem, 30vw, 18.75rem); /* size of the 404 */ position: relative; display: flex; align-items: center; justify-content: center; font-size: var(--hs); }
+.nf-digit {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(7rem, 20vw, 16rem);
-  line-height: 0.9;
-  background: linear-gradient(90deg, #EC4899, #A855F7 50%, #42B8FF);
+  line-height: 1;
+  background: linear-gradient(180deg, #FFB3EE 0%, #F369D5 45%, #C52EFF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 30px rgb(168 85 247 / 0.6));
+  filter: drop-shadow(0 0 28px rgb(243 105 213 / 0.55));
 }
-.nf-end { position: relative; width: min(720px, 100%); margin-top: auto; align-self: flex-start; margin-left: -1rem; }
-.nf-path { display: block; width: 100%; height: auto; }
-.nf-pin { left: min(95.8%, calc(100% - 4.75rem)); top: 45%; }
-@keyframes look { 0%, 40%, 100% { transform: scaleX(1); } 50%, 90% { transform: scaleX(-1); } }
-.nf-look { animation: look 4s ease-in-out infinite; }
-.nf-q {
-  position: absolute;
-  top: -0.6rem;
-  right: -1.4rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.8rem;
-  color: var(--color-amber);
-  text-shadow: 0 0 12px var(--color-amber);
-  animation: twinkle 1.6s ease-in-out infinite;
+.nf-rock { position: relative; display: grid; place-items: center; width: 0.82em; aspect-ratio: 1; margin-inline: 0.06em; }
+.nf-rock img { position: relative; width: 100%; height: auto; animation: nf-spin 40s linear infinite; filter: drop-shadow(0 0 24px rgb(168 85 247 / 0.5)); }
+.nf-rock-halo { position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(circle, rgb(168 85 247 / 0.45), transparent 68%); }
+@keyframes nf-spin { to { transform: rotate(360deg); } }
+/* a small piece of asteroid, floating on the right */
+.nf-shard { position: absolute; right: -0.42em; top: 62%; width: 0.22em; height: auto; transform: scaleX(-1) rotate(18deg); animation: nf-drift 7s ease-in-out infinite; filter: drop-shadow(0 0 12px rgb(168 85 247 / 0.5)); }
+@keyframes nf-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0.05em -0.07em; } }
+/* Ana floats next to the asteroid, a little lost */
+.nf-pin {
+  position: absolute; right: calc(var(--hs) * -0.22); top: calc(var(--hs) * -0.12);
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 1rem; /* back to normal text size (the hero uses a giant one) */
+  animation: nf-float 5s ease-in-out infinite;
+}
+@keyframes nf-float { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-10px) rotate(-4deg); } }
+
+.nf-card { width: min(600px, 100%); align-items: center; text-align: center; }
+.nf-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.nf-foot { margin-top: auto; font-size: 0.85rem; font-weight: 700; color: var(--color-ice); text-align: center; }
+
+@media (max-width: 640px) {
+  .nf-main { padding-top: 7.5rem; }
+  .nf-pin { right: calc(var(--hs) * -0.1); top: calc(var(--hs) * -0.5); } /* above the second 4, not on it */
+  .nf-pin .map-pin-disc { width: 3rem; border-width: 3px; }
+  .nf-shard { right: -0.2em; }
+  .nf-btns { flex-direction: column; width: 100%; }
+  .nf-btns > * { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-rock img, .nf-shard, .nf-pin, .nf-star, .nf-dot { animation: none; }
 }
 
 /* clickable hints: amber "open" button on each medallion + clickable name tags */
