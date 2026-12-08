@@ -11,6 +11,7 @@
  * but written in JS so we can plug in the real distances on screen.
  */
 import { asset } from "../lib/asset";
+import { readMapMemory } from "../lib/mapMemory";
 import { DROP_CTRL, PATH_START, PORTAL } from "./world";
 
 export type IntroStage = "idle" | "wait" | "enter" | "charge" | "drop" | "done";
@@ -85,7 +86,8 @@ export function runIntro(body: HTMLElement, ring: HTMLElement | null, getScale: 
   return () => { cancelled = true; timers.forEach(clearTimeout); anim?.cancel(); body.style.opacity = ""; };
 }
 
-/** The intro plays each time the map opens at the top (not when arriving on "/#level-3" etc.). */
+/** The intro plays when the map opens at the top for the first time in this visit
+ *  (not when arriving on "/#level-3", nor when coming back from a project page). */
 export function shouldPlayIntro() {
-  return !/^#level-\d$/.test(window.location.hash) && window.scrollY < 50;
+  return !/^#level-\d$/.test(window.location.hash) && window.scrollY < 50 && !readMapMemory();
 }

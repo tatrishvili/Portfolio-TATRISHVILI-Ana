@@ -37,7 +37,7 @@ export default function WorldMap({ level, visited, onJump }: { level: number; vi
   // --- intro: the portal spins faster and drops Ana on her starting tile
   useEffect(() => {
     const world = worldRef.current, body = pinBodyRef.current;
-    if (!world || !body || !shouldPlayIntro()) return;
+    if (!world || !body || stage0 !== "wait") return; // decided once, when the map opened
     return runIntro(body, ringRef.current, () => world.getBoundingClientRect().width / WORLD.w, (s) => { world.dataset.intro = s; });
   }, []);
 

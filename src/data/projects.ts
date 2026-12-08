@@ -394,8 +394,7 @@ export const PROJECTS: Project[] = [
       { label: "UI / UX", icon: LayoutTemplate },
       { label: "a11y", icon: Shapes },
     ],
-    // The 37 MB PDF was moved to assets-hors-site/ (too heavy for the website).
-    // To show this project: export 2–3 pages as WebP images and add them to `shots`.
+    // To show screenshots: export 2–3 images as WebP and add them to `shots`.
     links: [],
   },
 ];
