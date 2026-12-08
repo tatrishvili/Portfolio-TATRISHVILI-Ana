@@ -230,6 +230,20 @@ export default function CaseStudyPage() {
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [slug]);
 
+  // Phone: when the step changes, Ana glides to its tile (CSS transition, 0.7 s) and talks once there.
+  const [phoneHop, setPhoneHop] = useState(false);
+  const lastPhoneStep = useRef(-1);
+  useEffect(() => {
+    if (desktop) return;
+    const s = Math.min(step, 4);
+    if (lastPhoneStep.current === -1 || lastPhoneStep.current === s) { lastPhoneStep.current = s; return; }
+    lastPhoneStep.current = s;
+    setPhoneHop(true);
+    const id = setTimeout(() => setPhoneHop(false), 700);
+    return () => clearTimeout(id);
+  }, [desktop, step]);
+  useEffect(() => { lastPhoneStep.current = -1; setPhoneHop(false); }, [slug]);
+
   // Computer: Ana walks along the path while you scroll, like on the home map.
   // Checkpoints = the tiles: between two tiles the scroll moves her at an even pace ALONG the path.
   useEffect(() => {
@@ -319,9 +333,11 @@ export default function CaseStudyPage() {
   const urlText = cs.result.url?.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const reached = (i: number) => (desktop ? i <= step : true);
 
-  // Ana: on a computer she walks along the path (see above); on a phone she waits on tile 2
-  const anaAt = desktop ? anaNear : 1;
-  const anaTile = geo?.tiles[1];
+  // Ana: on a computer she walks along the path (see above); on a phone she hops to the tile of the
+  // step you are reading, and her bubble hides while she moves (like on the computer)
+  const phoneStep = Math.min(step, 4);
+  const anaAt = desktop ? anaNear : phoneHop ? null : phoneStep;
+  const anaTile = geo?.tiles[desktop ? 1 : phoneStep];
   const bubble = anaAt === null ? null : anaAt === 1 ? cs.bubble[lang] : c.bubbles[anaAt];
 
   const jump = (i: number) => { const el = stepRefs.current[i]; if (el) scrollToCenter(el); };
@@ -518,7 +534,7 @@ export default function CaseStudyPage() {
           <div
             ref={anaRef}
             className="csx-ana"
-            // phone: placed once on tile 2. Computer: the walking code above writes `transform` itself.
+            // phone: on the tile of the current step (CSS glides her). Computer: the walking code above writes `transform` itself.
             style={desktop ? undefined : { transform: `translate3d(${anaTile.x}px, ${anaTile.y}px, 0) translate(-50%, calc(-100% - var(--ana-dy)))` }}
             aria-live="polite"
           >
