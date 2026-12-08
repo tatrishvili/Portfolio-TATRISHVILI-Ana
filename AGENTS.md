@@ -1,5 +1,9 @@
 # AGENTS.md — Portfolio Ana Tatrishvili (workflow & context)
 
+> **⚠️ Redesign in progress (branch `forest-redesign`): read `CLAUDE.md` first.** It replaces the
+> cream/pink sticker design described below. This file is kept as the history of the v2 site.
+
+
 Read this first when starting a new chat about this project.
 
 ## 1. What this is
