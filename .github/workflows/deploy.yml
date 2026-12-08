@@ -1,6 +1,7 @@
 # CI/CD of the portfolio.
 #  - CI (every push and pull request): install, type check, build. If one fails, nothing is deployed.
-#  - CD (only on `main`): upload the built site to the VPS, switch it online, check that it answers.
+#  - CD (only on `main`): upload the built site to the VPS, switch it online, check that it answers,
+#    then create a GitHub release (tag + notes + the built site as a .zip).
 # Each version goes into its own folder (releases/<commit>) and `current` is switched at the very end,
 # so visitors never see a half-uploaded site, and going back to an old version = moving one link.
 name: CI/CD portfolio
@@ -48,6 +49,8 @@ jobs:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to create the GitHub release at the end
     environment:
       name: production
       url: ${{ env.SITE_URL }}
@@ -94,3 +97,19 @@ jobs:
             echo "$path → $code"
             [ "$code" = 200 ] || exit 1
           done
+
+      # Only reached when the site is really online: one GitHub release per deploy, so the "Releases"
+      # page is the history of what went online and when. Tag = date + run number (v2026.12.08-12).
+      # The notes list the pull requests merged since the last release; the built site is attached.
+      - name: Créer la release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(date -u +%Y.%m.%d)-${{ github.run_number }}"
+          (cd dist && zip -qr "../portfolio-$TAG.zip" .)
+          gh release create "$TAG" "portfolio-$TAG.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Mise en ligne $TAG" \
+            --notes "En ligne sur $SITE_URL — commit ${GITHUB_SHA::7}." \
+            --generate-notes
