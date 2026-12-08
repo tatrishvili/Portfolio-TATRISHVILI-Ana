@@ -1,0 +1,23 @@
+# Apache rules for the portfolio (Vite copies this file into dist/, so it is deployed with the site).
+
+# Single-page app: a URL that is not a real file (e.g. /projets/sugar-sphere) gets index.html,
+# then React Router shows the right page. Without this, refreshing a project page = Apache 404.
+DirectoryIndex index.html
+FallbackResource /index.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # Pictures, fonts, CV from /public: kept 1 day by the browser (their names don't change when Ana edits them)
+  Header set Cache-Control "public, max-age=86400" "expr=%{REQUEST_URI} =~ m#\.(webp|png|jpe?g|svg|ico|pdf|woff2?)$#"
+  # Files built by Vite have a fingerprint in their name (index-DaXJCo87.js): they never change → 1 year
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/assets/#"
+  # The pages themselves are always re-checked → a new deploy shows up straight away
+  Header set Cache-Control "no-cache" "expr=%{REQUEST_URI} =~ m#\.html$# || %{REQUEST_URI} !~ m#\.[A-Za-z0-9]+$#"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Smaller downloads for text files (the browser unzips them)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
