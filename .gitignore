@@ -8,3 +8,6 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Windows download markers (files copied from Windows into WSL)
+*:Zone.Identifier

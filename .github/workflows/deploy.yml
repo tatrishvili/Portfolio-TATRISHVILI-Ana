@@ -1,0 +1,96 @@
+# CI/CD of the portfolio.
+#  - CI (every push and pull request): install, type check, build. If one fails, nothing is deployed.
+#  - CD (only on `main`): upload the built site to the VPS, switch it online, check that it answers.
+# Each version goes into its own folder (releases/<commit>) and `current` is switched at the very end,
+# so visitors never see a half-uploaded site, and going back to an old version = moving one link.
+name: CI/CD portfolio
+
+on:
+  push:
+    branches: [main, forest-redesign]
+  pull_request:
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+# never two deploys at the same time (the second one waits)
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://portfolio.mmi24g15.mmi-troyes.fr
+
+jobs:
+  check:
+    name: Vérifier et construire
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Vérifier les types (TypeScript)
+        run: npx tsc --noEmit
+      - name: Construire le site
+        run: npm run build
+      - name: Garder le site construit pour le déploiement
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true # keeps .htaccess
+          retention-days: 7
+
+  deploy:
+    name: Déployer sur le VPS
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ env.SITE_URL }}
+    env:
+      HOST: mmi24g15.mmi-troyes.fr
+      DEPLOY_USER: mmi24g15
+      SITE_DIR: /var/www/portfolio
+      RELEASE: ${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+
+      - name: Préparer la clé SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' "$HOST" "$DEPLOY_USER" > ~/.ssh/config
+
+      - name: Envoyer la nouvelle version
+        run: |
+          ssh vps "mkdir -p $SITE_DIR/releases/$RELEASE"
+          rsync -az --delete dist/ "vps:$SITE_DIR/releases/$RELEASE/"
+
+      - name: Mettre la nouvelle version en ligne
+        # a new link is made next to the old one, then renamed over it in one step (no downtime);
+        # only the 5 most recent versions are kept
+        run: |
+          ssh vps "cd $SITE_DIR \
+            && ln -sfn releases/$RELEASE current.tmp \
+            && mv -Tf current.tmp current \
+            && cd releases && ls -1t | tail -n +6 | xargs -r rm -rf"
+
+      - name: Vérifier que le site répond
+        run: |
+          for path in / /projets/sugar-sphere /cv/CV-Ana-Tatrishvili.pdf; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
+            echo "$path → $code"
+            [ "$code" = 200 ] || exit 1
+          done
