@@ -553,8 +553,9 @@ const DECOR_PHONE: D[] = [
 ];
 /** Soft coloured lights: x, y, w, h (frame units) + colour. */
 const NEB: [number, number, number, number, string][] = [
-  [760, -220, 900, 760, "#F369D529"], [-360, 520, 980, 820, "#7A3CD02E"], [820, 1050, 900, 800, "#1265C533"], [-300, 1700, 980, 860, "#A855F729"],
+  [760, -220, 900, 760, "#F369D540"], [-360, 520, 980, 820, "#7A3CD02E"], [820, 1050, 900, 800, "#1265C533"], [-300, 1700, 980, 860, "#A855F729"],
   [760, 2300, 1000, 900, "#2D4BD82E"], [-320, 3000, 1000, 880, "#1265C526"], [700, 3500, 1000, 900, "#C52EFF29"], [-200, 4000, 1100, 700, "#F369D51A"],
+  [-260, -120, 1000, 820, "#A855F733"], // violet light behind the first card (last, so the phone layout keeps its order)
 ];
 
 function Decor({ desktop }: { desktop: boolean }) {
