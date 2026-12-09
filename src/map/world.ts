@@ -93,17 +93,27 @@ export const TILES: { level: number; a: Art }[] = [
   { level: 4, a: art("tileC", 640, 4089, 160, 126) },
 ];
 
-/** Project medallions (Ana's round drawings), in the order of her labels 01 → 07.
- *  07 (Bot EDT) has no drawing yet: it shows the placeholder art until Ana draws one (img: "med7"). */
-export const MEDALLIONS: { id: string; img: string | null; x: number; y: number; label: Pt; labelSide: "left" | "right" }[] = [
-  { id: "eco-carbone", img: "med1", x: 384, y: 2645, label: [308, 2627], labelSide: "left" },
-  { id: "sae301", img: "med2", x: 462, y: 2877, label: [227, 2881], labelSide: "left" },
-  { id: "sugar-sphere", img: "med3", x: 694, y: 2955, label: [805, 2919], labelSide: "right" },
-  { id: "sae402", img: "med4", x: 945, y: 3064, label: [1090, 3040], labelSide: "right" },
-  { id: "h005", img: "med5", x: 912, y: 3280, label: [1090, 3366], labelSide: "right" },
-  { id: "dataviz", img: "med6", x: 700, y: 3430, label: [874, 3493], labelSide: "right" },
-  { id: "bot-edt", img: null, x: 680, y: 3620, label: [604, 3602], labelSide: "left" },
+/** Project medallions (Ana's round drawings), newest first: 01 → 07 along the path.
+ *  The positions are the 7 drawn spots on the path; the projects take them in order.
+ *  01 (Student Assistant) has no drawing yet: it shows the placeholder art until Ana draws one (img: "med7"). */
+const SPOTS: { x: number; y: number; label: Pt; labelSide: "left" | "right" }[] = [
+  { x: 384, y: 2645, label: [308, 2627], labelSide: "left" },
+  { x: 462, y: 2877, label: [227, 2881], labelSide: "left" },
+  { x: 694, y: 2955, label: [805, 2919], labelSide: "right" },
+  { x: 945, y: 3064, label: [1090, 3040], labelSide: "right" },
+  { x: 912, y: 3280, label: [1090, 3366], labelSide: "right" },
+  { x: 700, y: 3430, label: [874, 3493], labelSide: "right" },
+  { x: 680, y: 3620, label: [604, 3602], labelSide: "left" },
 ];
+export const MEDALLIONS: { id: string; img: string | null; x: number; y: number; label: Pt; labelSide: "left" | "right" }[] = [
+  { id: "student-assistant", img: null },
+  { id: "eco-carbone", img: "med1" },
+  { id: "sae301", img: "med2" },
+  { id: "sugar-sphere", img: "med3" },
+  { id: "sae402", img: "med4" },
+  { id: "h005", img: "med5" },
+  { id: "dataviz", img: "med6" },
+].map((m, i) => ({ ...m, ...SPOTS[i] }));
 export const MEDALLION_SIZE = 156;
 
 /** Where each level's glass card sits (top-left corner + width). */

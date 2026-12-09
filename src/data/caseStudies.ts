@@ -40,11 +40,14 @@ export const SKILLS = {
   glb: { label: "GLB / glTF", letter: "G" },
   json: { label: "JSON", letter: "{ }" },
   https: { label: "HTTPS", letter: "H" },
-  discord: { label: "Discord", letter: "D" },
+  discord: { label: "Discord API", letter: "D" },
   hermes: { label: "Hermes Agent", letter: "H" },
   mcp: { label: "MCP", letter: "M" },
-  ical: { label: "iCal", letter: "i" },
   systemd: { label: "systemd", letter: "S" },
+  python: { label: "Python", letter: "Py" },
+  gtfs: { label: "GTFS / GTFS-RT", letter: "G" },
+  shortcuts: { label: "iOS Shortcuts", letter: "iOS" },
+  openrouter: { label: "OpenRouter", letter: "O" },
 } satisfies Record<string, { label: string; file?: string; letter?: string }>;
 
 /** A skill used in a step, with an optional short note ("Git · fusion à la main"). */
@@ -447,59 +450,60 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
 
   /* ------------------------------------------------------------------ */
-  "bot-edt": {
-    kind: { fr: "Personnel · Automatisation", en: "Personal · Automation" },
-    title: { fr: "Bot *EDT*", en: "Timetable *Bot*" },
-    logos: ["linux", "discord", "mcp", "ical"],
+  "student-assistant": {
+    kind: { fr: "Personnel · Linux & automatisation", en: "Linux & Automation · Personal" },
+    title: { fr: "Student *Assistant*", en: "Student *Assistant*" },
+    logos: ["linux", "python", "discord", "mcp"],
     bubble: {
-      fr: "Un emploi du temps qui bouge sans arrêt… plus jamais de surprise !",
-      en: "A timetable that keeps changing… no more surprises!",
+      fr: "1 Go de RAM pour tout faire tourner… il a fallu ruser !",
+      en: "1 GB of RAM to run it all… I had to get clever!",
     },
     lines: {
       0: { fr: "Cette fois, c'est un projet perso !", en: "This one's a personal project!" },
-      2: { fr: "Comment je l'ai mis en place :", en: "How I set it up:" },
+      2: { fr: "Comment je l'ai construit :", en: "How I built it:" },
       3: { fr: "Il tourne en ce moment même.", en: "It's running right now." },
       4: { fr: "Ce que ce projet m'a apporté :", en: "What this project gave me:" },
     },
     mission: {
-      title: { fr: "Ne plus rater *un changement de cours*", en: "Never miss *a timetable change*" },
+      title: { fr: "Un assistant *pour ma vie d'étudiante*", en: "An assistant *for my student life*" },
       text: {
-        fr: "Un assistant sur Discord qui surveille l'emploi du temps de l'université, me prévient dès qu'un cours change et répond à mes questions : « Quels cours j'ai demain ? », « Dans quelle salle j'ai WR505D ? »",
-        en: "A Discord assistant that watches the university timetable, tells me as soon as a class changes and answers my questions, such as \"What classes do I have tomorrow?\" or \"Which room is WR505D in?\"",
+        fr: "Mes cours changent souvent d'horaire ou de salle, et chaque soir je me demandais à quelle heure me lever et quel bus prendre. J'ai voulu un seul endroit pour poser ces questions, depuis mon téléphone. Une camarade de classe l'utilise aussi, avec un accès limité.",
+        en: "My classes often change time or room, and every evening I had to work out when to get up and which bus to take. I wanted one place to ask those questions, right from my phone. A classmate uses it too, with restricted access.",
       },
-      role: { fr: "conception, hébergement et configuration", en: "design, hosting and setup" },
+      role: { fr: "serveur, développement et sécurité", en: "server, development and security" },
       team: { fr: "projet personnel", en: "personal project" },
       context: { fr: "en dehors des cours", en: "outside of class" },
-      skills: ["discord", "ical"],
+      skills: ["hermes", "discord"],
     },
     challenge: {
-      title: { fr: "Un service *toujours disponible*", en: "A service *that's always on*" },
+      title: { fr: "Fiable sur *1 Go de RAM*", en: "Reliable on *1 GB of RAM*" },
       text: {
-        fr: "Le bot devait tourner en continu, même ordinateur éteint, redémarrer seul après un redémarrage du serveur et lire le vrai emploi du temps de mon groupe.",
-        en: "The bot had to run around the clock, even with my computer off, come back on its own after a server reboot and read my group's real timetable.",
+        fr: "Mon VPS gelait et son disque était plein. L'assistant devait pourtant tourner jour et nuit à côté de mes sites, et le réveil ne pouvait pas dépendre d'un modèle d'IA gratuit, parfois lent ou indisponible.",
+        en: "My VPS kept freezing and its disk was full. Yet the assistant had to run day and night next to my websites, and the alarm couldn't depend on a free AI model that is sometimes slow or unavailable.",
       },
-      skills: [{ k: "systemd", note: { fr: "service", en: "service" } }],
+      skills: [{ k: "linux", note: { fr: "swap, disque", en: "swap, disk" } }, { k: "openrouter", note: { fr: "modèle gratuit", en: "free model" } }],
     },
     approach: {
-      title: { fr: "Un agent IA *relié à de vrais outils*", en: "An AI agent *wired to real tools*" },
+      title: { fr: "L'IA seulement là où *elle sert*", en: "AI only where *it helps*" },
       quests: [
-        { fr: "Le calendrier iCal de l'université, lu et comparé pour repérer chaque changement", en: "The university's iCal calendar, read and compared to spot every change" },
-        { fr: "Un agent Hermes connecté à Discord, avec des serveurs MCP pour l'emploi du temps et le serveur", en: "A Hermes agent connected to Discord, with MCP servers for the timetable and the server" },
-        { fr: "Un service systemd sur mon VPS, lancé au démarrage et maintenu après ma déconnexion", en: "A systemd service on my VPS that starts at boot and keeps running after I log out" },
+        { fr: "Un serveur MCP en Python qui donne à l'agent mes cours, mes rendus et les bus, sans jamais lui montrer une clé d'API", en: "A Python MCP server that gives the agent my classes, deadlines and buses, without ever showing it an API key" },
+        { fr: "Les bus en open data (GTFS et temps réel), réduits à 300 trajets dans un cache de 56 Ko", en: "Bus open data (GTFS and real time), cut down to 300 trips in a 56 KB cache" },
+        { fr: "Le réveil et les messages du matin en scripts Python lancés par des timers systemd, sans IA", en: "The alarm and morning messages as Python scripts run by systemd timers, with no AI involved" },
+        { fr: "Sur Discord, l'agent n'a ni terminal ni accès aux fichiers : l'administration se fait en SSH", en: "On Discord, the agent has no terminal and no file access: server admin goes through SSH" },
       ],
-      skills: ["ical", "hermes", "mcp", "discord", "systemd", "linux"],
+      skills: ["python", "mcp", "gtfs", "systemd", "shortcuts", "apache"],
     },
     result: {
-      title: { fr: "Un assistant *dans ma poche*", en: "An assistant *in my pocket*" },
+      title: { fr: "Debout à l'heure, *chaque matin*", en: "Up on time, *every morning*" },
       wins: [
-        { fr: "Un message Discord à chaque changement d'emploi du temps", en: "A Discord message for every timetable change" },
-        { fr: "Des réponses sur mes cours, mes salles et mes horaires", en: "Answers about my classes, rooms and times" },
-        { fr: "Disponible sur ordinateur comme sur téléphone", en: "Available on my computer or my phone" },
+        { fr: "Une vraie alarme sur l'iPhone, deux heures avant le premier cours", en: "A real iPhone alarm, two hours before the first class" },
+        { fr: "Un message « pars maintenant » avec le bus à prendre et son retard", en: "A \"leave now\" message with the bus to take and its delay" },
+        { fr: "Une alerte la nuit si mon premier cours change", en: "An overnight alert if my first class changes" },
       ],
-      skills: ["discord", { k: "linux", note: { fr: "VPS", en: "VPS" } }],
+      skills: ["shortcuts", { k: "discord", note: { fr: "messages privés", en: "private messages" } }],
     },
     gained: {
-      tech: ["hermes", "mcp", "discord", "ical", "systemd", "linux"],
+      tech: ["linux", "systemd", "python", "mcp", "gtfs", "discord", "shortcuts", "apache"],
       soft: {
         name: { fr: "Prise d'initiative", en: "Initiative" },
         text: { fr: "repérer un problème du quotidien et construire un outil pour le résoudre", en: "spotting an everyday problem and building a tool to solve it" },
