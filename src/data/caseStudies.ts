@@ -448,7 +448,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   /* ------------------------------------------------------------------ */
   "bot-edt": {
-    kind: { fr: "Projet perso · Automatisation", en: "Personal project · Automation" },
+    kind: { fr: "Personnel · Automatisation", en: "Personal · Automation" },
     title: { fr: "Bot *EDT*", en: "Timetable *Bot*" },
     logos: ["linux", "discord", "mcp", "ical"],
     bubble: {
