@@ -338,7 +338,8 @@ export default function CaseStudyPage() {
   const phoneStep = Math.min(step, 4);
   const anaAt = desktop ? anaNear : phoneHop ? null : phoneStep;
   const anaTile = geo?.tiles[desktop ? 1 : phoneStep];
-  const bubble = anaAt === null ? null : anaAt === 1 ? cs.bubble[lang] : c.bubbles[anaAt];
+  // step 2 = the project's own line; other steps use the project's lines when it has them, else the common ones
+  const bubble = anaAt === null ? null : anaAt === 1 ? cs.bubble[lang] : (cs.lines?.[anaAt as 0 | 2 | 3 | 4]?.[lang] ?? c.bubbles[anaAt]);
 
   const jump = (i: number) => { const el = stepRefs.current[i]; if (el) scrollToCenter(el); };
   const L = (b: Bi) => b[lang];

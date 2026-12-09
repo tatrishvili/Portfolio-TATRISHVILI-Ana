@@ -49,8 +49,10 @@ export type CaseStudy = {
   kind: Bi; // badge of the hero card, e.g. "UI/UX · Web"
   title: Bi; // with *highlight*
   logos: SkillKey[]; // the round "objects" of the hero card (max 4)
-  /** what Ana says on checkpoint 2 (the other steps use the common lines from i18n) */
+  /** what Ana says on checkpoint 2 */
   bubble: Bi;
+  /** what Ana says on the other checkpoints (index = step: 0, 2, 3, 4); missing ones use the common lines from i18n */
+  lines?: Partial<Record<0 | 2 | 3 | 4, Bi>>;
   mission: { title: Bi; text: Bi; role: Bi; team: Bi; context: Bi; duration?: Bi; skills: UsedSkill[] };
   challenge: { title: Bi; text: Bi; skills: UsedSkill[] };
   approach: { title: Bi; quests: Bi[]; skills: UsedSkill[] };
@@ -58,6 +60,11 @@ export type CaseStudy = {
   gained: { tech: SkillKey[]; soft: { name: Bi; text: Bi } };
 };
 
+/*
+ * Writing rule: each step says something new. The bubble, the title, the text and the
+ * "what I learned" line of a project never repeat the same idea, and titles vary in shape
+ * from one project to the next.
+ */
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   /* ------------------------------------------------------------------ */
   "eco-carbone": {
@@ -65,13 +72,19 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: { fr: "Eco *Carbone*", en: "Eco *Carbone*" },
     logos: ["vue", "symfony", "mariadb", "sass"],
     bubble: {
-      fr: "Mon premier projet full-stack, de la base de données jusqu'à la mise en ligne !",
-      en: "My first full-stack project, from the database all the way to launch!",
+      fr: "Un vrai casse-tête d'unités et de facteurs d'émission !",
+      en: "A real puzzle of units and emission factors!",
+    },
+    lines: {
+      0: { fr: "Mon premier projet full-stack, c'est parti !", en: "My first full-stack project, let's go!" },
+      2: { fr: "Les briques que j'ai codées :", en: "The pieces I built:" },
+      3: { fr: "Vous pouvez l'essayer en ligne !", en: "You can try it online!" },
+      4: { fr: "Ce que je retiens de ce projet :", en: "What I took away from this one:" },
     },
     mission: {
-      title: { fr: "Rendre l'empreinte carbone concrète", en: "Making a carbon footprint tangible" },
+      title: { fr: "Rendre l'empreinte carbone *concrète*", en: "Making a carbon footprint *tangible*" },
       text: {
-        fr: "Une application pour noter ses trajets et ses repas, et voir le CO₂ qu'ils représentent. L'objectif : donner envie d'y revenir chaque jour.",
+        fr: "Une application pour noter ses trajets et ses repas, et voir le CO₂ qu'ils représentent. Le but : donner envie d'y revenir chaque jour.",
         en: "An app for logging your trips and meals and seeing how much CO₂ they produce. The aim was to make people want to come back every day.",
       },
       role: { fr: "développeuse full-stack", en: "full-stack developer" },
@@ -82,13 +95,13 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     challenge: {
       title: { fr: "Rapide à remplir, *des chiffres justes*", en: "Quick to log, *accurate numbers*" },
       text: {
-        fr: "Noter une activité devait prendre quelques secondes, et les chiffres de CO₂ derrière devaient être fiables, qu'il s'agisse d'un trajet en voiture ou d'un repas.",
-        en: "Logging an activity had to take seconds, and the CO₂ figures behind it had to be reliable, whether for a car trip or a meal.",
+        fr: "Enregistrer une activité devait prendre quelques secondes, et le calcul derrière devait rester fiable, quel que soit le mode de transport ou l'aliment.",
+        en: "Recording an activity had to take seconds, and the calculation behind it had to stay reliable, whatever the means of transport or the food.",
       },
-      skills: [{ k: "co2", note: { fr: "chiffres fiables", en: "reliable figures" } }],
+      skills: [{ k: "co2", note: { fr: "données ADEME", en: "ADEME data" } }],
     },
     approach: {
-      title: { fr: "De la base de données *à l'écran*", en: "From database *to screen*" },
+      title: { fr: "Le back, le front *et la sécurité*", en: "Back end, front end *and security*" },
       quests: [
         { fr: "La base de données et l'API avec Symfony et MariaDB (utilisateurs, activités)", en: "The database and API with Symfony and MariaDB (users, activities)" },
         { fr: "Les facteurs d'émission récupérés depuis l'API publique Impact CO₂ de l'ADEME", en: "Emission factors fetched from ADEME's public Impact CO₂ API" },
@@ -101,7 +114,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       title: { fr: "En ligne, sur *mon propre serveur*", en: "Live, on *my own server*" },
       url: "https://sae401.mmi24g15.mmi-troyes.fr/",
       wins: [
-        { fr: "L'application fonctionne de bout en bout", en: "The app works end to end" },
+        { fr: "Un tableau de bord avec graphiques jour, semaine, mois et année", en: "A dashboard with daily, weekly, monthly and yearly charts" },
         { fr: "Des objectifs quotidiens, à la manière de Duolingo", en: "Daily goals, Duolingo-style" },
         { fr: "De l'XP et des badges sur le profil", en: "XP and badges on your profile" },
       ],
@@ -111,7 +124,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       tech: ["vue", "symfony", "mariadb", "co2", "jwt", "apex", "sass", "linux"],
       soft: {
         name: { fr: "Vision d'ensemble", en: "Big-picture thinking" },
-        text: { fr: "faire fonctionner toutes les briques ensemble, de façon sécurisée", en: "getting every piece to work together securely" },
+        text: { fr: "comprendre comment chaque partie d'une application dépend des autres", en: "understanding how each part of an app depends on the others" },
       },
     },
   },
@@ -125,11 +138,17 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       fr: "Ici, gros conflit Git : j'ai fusionné à la main le code de toute l'équipe !",
       en: "A big Git conflict on this one: I merged the whole team's code by hand!",
     },
+    lines: {
+      0: { fr: "Direction l'institut de beauté !", en: "Off to the beauty salon!" },
+      2: { fr: "Les pages dont je me suis occupée :", en: "The pages I took care of:" },
+      3: { fr: "Le site est en ligne, allez y faire un tour !", en: "The site is live, take a look around!" },
+      4: { fr: "Et ce que j'en garde :", en: "And what I keep from it:" },
+    },
     mission: {
-      title: { fr: "Réserver une prestation en quelques clics", en: "Book a treatment in a few clicks" },
+      title: { fr: "Un institut de beauté *qui se déplace*", en: "A beauty salon *that comes to you*" },
       text: {
-        fr: "Le site d'un institut de beauté à domicile : on découvre les prestations, puis on réserve en quelques clics.",
-        en: "A website for an at-home beauty service: visitors browse the treatments, then book in a few clicks.",
+        fr: "Un site pour découvrir les prestations d'une esthéticienne à domicile, puis réserver en quelques clics.",
+        en: "A website where visitors browse an at-home beautician's treatments, then book in a few clicks.",
       },
       role: { fr: "développeuse Symfony, wireframe de l'accueil", en: "Symfony developer, homepage wireframe" },
       team: { fr: "projet en équipe", en: "team project" },
@@ -137,12 +156,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       skills: [{ k: "figma", note: { fr: "wireframe", en: "wireframe" } }, "symfony"],
     },
     challenge: {
-      title: { fr: "Une réservation simple, *un code à réunir*", en: "Simple booking, *one shared codebase*" },
+      title: { fr: "Un parcours simple, *un code partagé*", en: "A simple journey, *a shared codebase*" },
       text: {
-        fr: "La réservation devait rester simple pour le visiteur. En fin de projet, il fallait aussi réunir le code de toute l'équipe sans rien casser.",
-        en: "Booking had to stay simple for visitors. At the end of the project, the whole team's code also had to be merged without breaking anything.",
+        fr: "Le parcours devait rester simple pour le visiteur, alors que chacun développait ses pages de son côté.",
+        en: "The journey had to stay simple for visitors, while each of us was building our own pages separately.",
       },
-      skills: [{ k: "git", note: { fr: "fusion à la main", en: "merged by hand" } }],
+      skills: [{ k: "git", note: { fr: "travail à plusieurs", en: "teamwork" } }],
     },
     approach: {
       title: { fr: "Ma part *du site*", en: "My part *of the site*" },
@@ -154,10 +173,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       skills: ["figma", "symfony", "php", "js", "leaflet", "sass"],
     },
     result: {
-      title: { fr: "En ligne, sur *mon propre serveur*", en: "Live, on *my own server*" },
+      title: { fr: "Un site *en production*", en: "A site *in production*" },
       url: "https://sae301.mmi24g15.mmi-troyes.fr/",
       wins: [
-        { fr: "Le code de toute l'équipe fusionné", en: "The whole team's code merged" },
+        { fr: "Déployé sur mon VPS Linux", en: "Deployed on my Linux VPS" },
         { fr: "Le passage à PHP 8.2", en: "Upgraded to PHP 8.2" },
         { fr: "Les erreurs serveur corrigées", en: "Server errors fixed" },
       ],
@@ -167,7 +186,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       tech: ["figma", "symfony", "php", "js", "leaflet", "sass", "git", "linux"],
       soft: {
         name: { fr: "Esprit d'équipe", en: "Teamwork" },
-        text: { fr: "réunir le code de chacun et remettre le site en marche", en: "bringing everyone's code together and getting the site running again" },
+        text: { fr: "trouver une solution quand le code des uns casse celui des autres", en: "finding a fix when one person's code breaks someone else's" },
       },
     },
   },
@@ -178,35 +197,41 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: { fr: "Sugar *Sphere*", en: "Sugar *Sphere*" },
     logos: ["unity", "blender", "figma", "illustrator"],
     bubble: {
-      fr: "Trois jours pour en faire un vrai jeu, prêt pour le public. Défi relevé !",
-      en: "Three days to turn it into a real game, ready for players. Challenge accepted!",
+      fr: "Une vraie course contre la montre… Défi relevé !",
+      en: "A real race against the clock… Challenge accepted!",
+    },
+    lines: {
+      0: { fr: "Prêts à jouer ? La mission d'abord !", en: "Ready to play? Mission first!" },
+      2: { fr: "Le travail en coulisses :", en: "Behind the scenes:" },
+      3: { fr: "Essayez de battre le classement !", en: "Try to top the leaderboard!" },
+      4: { fr: "Beaucoup appris en route !", en: "Lots learned along the way!" },
     },
     mission: {
       title: { fr: "Mon premier jeu *Unity*", en: "My first *Unity* game" },
       text: {
-        fr: "Tout est parti d'un cours de création de jeux sur le thème de la sphère. Je l'ai ensuite poursuivi pour le festival de mon école, dans un univers de bonbons inspiré des Mondes de Ralph.",
-        en: "It started in a game design class on the theme of spheres. I then kept working on it for my school's festival, in a candy world inspired by Wreck-It Ralph.",
+        fr: "Tout est parti d'un cours de création de jeux sur le thème de la sphère. Je l'ai ensuite poursuivi pour le Festival MMI, qui réunit les étudiants MMI de toute la France. Le jeu se déroule dans un univers de bonbons inspiré des Mondes de Ralph.",
+        en: "It started in a game design class on the theme of spheres. I then kept working on it for Festival MMI, which brings together MMI students from all over France. The game is set in a candy world inspired by Wreck-It Ralph.",
       },
       role: { fr: "développement Unity, interface, API et sons", en: "Unity development, UI, API and sound" },
       team: { fr: "projet de cours, poursuivi en solo", en: "class project, then continued solo" },
-      context: { fr: "festival de mon école (Festival MMI)", en: "my school's festival (Festival MMI)" },
+      context: { fr: "Festival MMI (festival national des étudiants MMI)", en: "Festival MMI (a national festival for MMI students)" },
       duration: { fr: "3 jours en plus du cours", en: "3 extra days after the class" },
       skills: ["unity", "csharp"],
     },
     challenge: {
-      title: { fr: "Trois jours, *ordinateur et mobile*", en: "Three days, *desktop and mobile*" },
+      title: { fr: "Un exercice *à transformer en vrai jeu*", en: "An exercise *to turn into a real game*" },
       text: {
-        fr: "J'avais trois jours pour transformer un exercice de cours en un jeu présentable au public, sur ordinateur comme sur téléphone.",
-        en: "I had three days to turn a class exercise into a game I could show the public, on desktop and on mobile.",
+        fr: "Le jeu devait être présentable au public et accessible aussi bien sur ordinateur que sur téléphone.",
+        en: "The game had to be ready for the public and work on desktop as well as on mobile.",
       },
       skills: [{ k: "webgl", note: { fr: "navigateur", en: "browser" } }],
     },
     approach: {
-      title: { fr: "Du score *à l'interface*", en: "From scores *to interface*" },
+      title: { fr: "Du code, des maquettes *et des sons*", en: "Code, mockups *and sound*" },
       quests: [
         { fr: "Une API et une base de données : le score est envoyé automatiquement au classement", en: "An API and a database that send each score to the leaderboard automatically" },
         { fr: "L'interface : maquettes sur Figma, icônes de bonus sur Illustrator, objets 3D sur Blender", en: "The interface: mockups in Figma, power-up icons in Illustrator and 3D objects in Blender" },
-        { fr: "Les écrans du jeu et les sons (pièces, bonus)", en: "The game screens and sound effects (coins, power-ups)" },
+        { fr: "Les écrans du jeu et les effets sonores (pièces, bonus)", en: "The game screens and sound effects (coins, power-ups)" },
       ],
       skills: ["unity", "csharp", "sql", "figma", "illustrator", "blender"],
     },
@@ -214,8 +239,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       title: { fr: "Jouable dans le *navigateur*", en: "Playable in the *browser*" },
       url: "https://mmi24g15.mmi-troyes.fr/sugar_sphere/",
       wins: [
-        { fr: "Fonctionne sur ordinateur et sur téléphone", en: "Runs on desktop and mobile" },
-        { fr: "Un joystick tactile sur téléphone", en: "An on-screen joystick for touch screens" },
+        { fr: "Terminé dans les délais", en: "Finished on schedule" },
+        { fr: "Des commandes tactiles avec un joystick à l'écran", en: "Touch controls with an on-screen joystick" },
         { fr: "Un classement en ligne commun à tous les joueurs", en: "An online leaderboard shared by all players" },
       ],
       skills: ["webgl", "sql"],
@@ -224,7 +249,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       tech: ["unity", "csharp", "webgl", "sql", "figma", "illustrator", "blender"],
       soft: {
         name: { fr: "Minutie", en: "Attention to detail" },
-        text: { fr: "replacer à la main chaque bouton issu des maquettes Figma", en: "placing every button from the Figma mockups by hand" },
+        text: { fr: "replacer à la main chaque bouton dessiné sur Figma", en: "placing every button designed in Figma by hand" },
       },
     },
   },
@@ -238,8 +263,14 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       fr: "Au début, le choix de la 3D a été critiqué. Nous l'avons défendu jusqu'au bout !",
       en: "Going 3D was criticised at first. We stuck with it to the end!",
     },
+    lines: {
+      0: { fr: "Bienvenue dans la forêt !", en: "Welcome to the forest!" },
+      2: { fr: "Comment le décor a pris vie :", en: "How the set came to life:" },
+      3: { fr: "À vous d'explorer !", en: "Your turn to explore!" },
+      4: { fr: "Ce que j'en retiens :", en: "What I learned from it:" },
+    },
     mission: {
-      title: { fr: "Une BD interactive *en 3D*", en: "An interactive comic *in 3D*" },
+      title: { fr: "Les saisons, *à hauteur d'enfant*", en: "The seasons, *through a child's eyes*" },
       text: {
         fr: "Un arbre traverse les quatre saisons. L'enfant fait tourner la scène et clique sur les animaux pour découvrir la faune locale à travers de courtes BD.",
         en: "A tree goes through the four seasons. Children rotate the scene and tap the animals to meet local wildlife through short comic strips.",
@@ -252,13 +283,13 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     challenge: {
       title: { fr: "Oser la 3D, *sans longue attente*", en: "Going 3D, *without long loading times*" },
       text: {
-        fr: "La 3D sortait du format attendu, et ce choix a d'abord été critiqué. Il fallait aussi que des scènes animées se chargent rapidement sur le web.",
-        en: "3D wasn't the expected format, and the choice was criticised at first. The animated scenes also had to load quickly on the web.",
+        fr: "Une BD en 3D sortait du format attendu, et les scènes animées devaient malgré tout se charger rapidement sur le web.",
+        en: "A 3D comic wasn't the expected format, and the animated scenes still had to load quickly on the web.",
       },
       skills: [{ k: "draco", note: { fr: "compression", en: "compression" } }],
     },
     approach: {
-      title: { fr: "Du croquis *à Three.js*", en: "From sketch *to Three.js*" },
+      title: { fr: "Un décor *construit pas à pas*", en: "A set *built step by step*" },
       quests: [
         { fr: "Des croquis pour poser la composition", en: "Sketches to set up the composition" },
         { fr: "Les décors sur Blender et Vizcom, et un squelette pour animer les animaux, comme le renard", en: "The sets in Blender and Vizcom, plus a rig to animate animals such as the fox" },
@@ -270,9 +301,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       title: { fr: "Une 3D *légère* pour le web", en: "*Lightweight* 3D for the web" },
       url: "https://sae402.mmi24g15.mmi-troyes.fr/",
       wins: [
-        { fr: "Des modèles 3D compressés avec Draco", en: "3D models compressed with Draco" },
-        { fr: "Bien plus légers, sans perte visible", en: "Much smaller files with no visible loss" },
-        { fr: "Quatre saisons à explorer à 360°", en: "Four seasons to explore in 360°" },
+        { fr: "Des modèles compressés avec Draco, sans perte visible", en: "Models compressed with Draco, with no visible loss" },
+        { fr: "Une exploration à 360°", en: "360° exploration" },
+        { fr: "Un arbre qui pousse sous vos yeux, de la graine à la floraison", en: "A tree that grows before your eyes, from seed to full bloom" },
       ],
       skills: ["draco", "three"],
     },
@@ -280,7 +311,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       tech: ["three", "js", "blender", "vizcom", "draco"],
       soft: {
         name: { fr: "Audace", en: "Boldness" },
-        text: { fr: "oser sortir du cadre pour aller plus loin", en: "stepping outside the brief to go further" },
+        text: { fr: "proposer une idée différente et la mener à bien", en: "pitching a different idea and seeing it through" },
       },
     },
   },
@@ -294,11 +325,17 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       fr: "Une salle tirée au sort, à recréer en 3D, toute seule !",
       en: "A room drawn at random, to rebuild in 3D on my own!",
     },
+    lines: {
+      0: { fr: "La salle H005 vous attend !", en: "Room H005 is waiting for you!" },
+      2: { fr: "Les étapes de la construction :", en: "How I built it:" },
+      3: { fr: "Entrez, c'est ouvert !", en: "Come in, it's open!" },
+      4: { fr: "Ce que ce projet m'a appris :", en: "What this project taught me:" },
+    },
     mission: {
-      title: { fr: "Une vraie salle, *à visiter en 3D*", en: "A real room, *to visit in 3D*" },
+      title: { fr: "Une salle de cours, *visitable en ligne*", en: "A classroom, *open to visit online*" },
       text: {
-        fr: "Recréer en 3D la salle H005 de mon IUT, tirée au sort, et la rendre visitable dans le navigateur.",
-        en: "Rebuild room H005 at my university in 3D (it was drawn at random) and make it explorable in the browser.",
+        fr: "Modéliser la salle H005 de mon IUT et en faire une visite interactive, directement dans le navigateur.",
+        en: "Model room H005 at my university and turn it into an interactive tour that runs in the browser.",
       },
       role: { fr: "modélisation 3D et développement Three.js", en: "3D modelling and Three.js development" },
       team: { fr: "projet individuel", en: "solo project" },
@@ -306,15 +343,15 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       skills: ["blender", "three"],
     },
     challenge: {
-      title: { fr: "Fidèle à la vraie salle, *léger pour le web*", en: "True to the real room, *light enough for the web*" },
+      title: { fr: "Ressemblant, *sans être trop lourd*", en: "Realistic, *without the weight*" },
       text: {
-        fr: "Il fallait reproduire la lumière, les textures et le mobilier d'une vraie salle, sans que la scène devienne trop lourde à charger.",
-        en: "I had to recreate the lighting, textures and furniture of a real room without making the scene too heavy to load.",
+        fr: "Il fallait reproduire la lumière, les textures et le mobilier d'une vraie salle, sans que la scène devienne trop longue à charger.",
+        en: "I had to recreate the lighting, textures and furniture of a real room without making the scene too slow to load.",
       },
       skills: [{ k: "glb", note: { fr: "modèle léger", en: "lightweight model" } }],
     },
     approach: {
-      title: { fr: "D'une photo 360° *à Three.js*", en: "From a 360° photo *to Three.js*" },
+      title: { fr: "Une photo 360° *comme point de départ*", en: "A 360° photo *as the starting point*" },
       quests: [
         { fr: "Une photo à 360° de la salle comme référence", en: "A 360° photo of the room as a reference" },
         { fr: "La salle et le mobilier sur Blender, en formes simples, avec des textures créées sur Vizcom", en: "The room and furniture in Blender, kept to simple shapes, with textures made in Vizcom" },
@@ -323,12 +360,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       skills: ["blender", "vizcom", "three", "js"],
     },
     result: {
-      title: { fr: "Une salle à visiter *dans le navigateur*", en: "A room to visit *in the browser*" },
+      title: { fr: "Ana, *votre guide virtuelle*", en: "Ana, *your virtual guide*" },
       url: "https://mmi24g15.mmi-troyes.fr/travaux/wr405d/",
       wins: [
-        { fr: "Un écran de chargement", en: "A loading screen" },
-        { fr: "Un avatar 3D à mon image, qui sert de guide", en: "A 3D avatar of me that acts as a guide" },
-        { fr: "Des informations qui s'ouvrent au clic sur l'avatar", en: "Info panels that open when you click the avatar" },
+        { fr: "Un écran de chargement pendant l'arrivée des modèles", en: "A loading screen while the models load" },
+        { fr: "Un avatar 3D à mon image", en: "A 3D avatar of me" },
+        { fr: "Trois fiches d'information, ouvertes d'un clic sur l'avatar", en: "Three info panels, opened with a click on the avatar" },
       ],
       skills: ["three", "glb"],
     },
@@ -336,7 +373,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       tech: ["blender", "vizcom", "three", "js", "glb"],
       soft: {
         name: { fr: "Autonomie", en: "Independence" },
-        text: { fr: "mener tout le projet seule, de la 3D à la mise en ligne", en: "handling the whole project alone, from 3D modelling to going live" },
+        text: { fr: "organiser mon temps sans personne pour me relancer", en: "managing my time with no one to keep me on track" },
       },
     },
   },
@@ -347,11 +384,17 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: { fr: "Femmes *& médias*", en: "Women *in the Media*" },
     logos: ["js", "apache", "github", "json"],
     bubble: {
-      fr: "Seulement trois jours : nous nous sommes organisés dès la première heure !",
-      en: "Just three days: we got organised from the very first hour!",
+      fr: "Pas une minute à perdre : nous nous sommes organisés dès la première heure !",
+      en: "No time to lose: we got organised from the very first hour!",
+    },
+    lines: {
+      0: { fr: "Place aux données !", en: "Over to the data!" },
+      2: { fr: "Ma part du travail :", en: "My share of the work:" },
+      3: { fr: "Le site est à voir en ligne.", en: "The site is live, have a look." },
+      4: { fr: "Ce que ce sprint m'a appris :", en: "What this sprint taught me:" },
     },
     mission: {
-      title: { fr: "Des données en graphiques, *en 3 jours*", en: "Data into charts, *in 3 days*" },
+      title: { fr: "La parité à l'écran, *en chiffres*", en: "On-screen parity, *in numbers*" },
       text: {
         fr: "Un défi de l'Open Data University : montrer sur un site l'évolution de la place des femmes dans les médias audiovisuels français.",
         en: "An Open Data University challenge: build a website showing how women's representation in French broadcast media has changed.",
@@ -363,15 +406,15 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       skills: ["js"],
     },
     challenge: {
-      title: { fr: "Peu de temps, *des données brutes*", en: "Little time, *raw data*" },
+      title: { fr: "Des données brutes, *à trier d'abord*", en: "Raw data, *to sort out first*" },
       text: {
-        fr: "Les données n'étaient pas exploitables telles quelles, et le temps était très court : il fallait s'organiser dès la première heure.",
-        en: "The data couldn't be used as it was and time was very short, so we had to get organised from the first hour.",
+        fr: "Les données n'étaient pas exploitables telles quelles : il fallait les nettoyer avant de pouvoir tracer le moindre graphique.",
+        en: "The data couldn't be used as it was: it had to be cleaned before we could draw a single chart.",
       },
       skills: [{ k: "json", note: { fr: "nettoyage", en: "cleaning" } }],
     },
     approach: {
-      title: { fr: "Du serveur *aux graphiques*", en: "From the server *to the charts*" },
+      title: { fr: "Tout installer *en 72 heures*", en: "Everything set up *in 72 hours*" },
       quests: [
         { fr: "Le dépôt GitHub, le serveur Apache, le HTTPS et le nom de domaine", en: "The GitHub repository, the Apache server, HTTPS and the domain name" },
         { fr: "Le nettoyage et la vérification des données", en: "Cleaning and checking the data" },
@@ -380,12 +423,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       skills: ["github", "apache", "https", "json", "js", "chart"],
     },
     result: {
-      title: { fr: "Publié sur *data.gouv.fr*", en: "Published on *data.gouv.fr*" },
+      title: { fr: "Une réutilisation *officielle*", en: "An *official* reuse" },
       url: "https://sae303.mmi24g15.mmi-troyes.fr/",
       wins: [
-        { fr: "Le site est en ligne", en: "The site is live" },
         { fr: "Référencé sur data.gouv.fr, la plateforme des données publiques", en: "Listed on data.gouv.fr, France's open data platform" },
-        { fr: "Accessible à tous", en: "Open to everyone" },
+        { fr: "Un site en ligne, sécurisé en HTTPS", en: "A live site, secured with HTTPS" },
+        { fr: "Des visualisations lisibles par tous", en: "Visualisations anyone can read" },
       ],
       skills: ["apache", "github"],
     },
@@ -393,7 +436,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       tech: ["js", "chart", "json", "apache", "https", "github"],
       soft: {
         name: { fr: "Rapidité", en: "Speed" },
-        text: { fr: "décider vite sans perdre le fil du projet", en: "making quick decisions without losing sight of the project" },
+        text: { fr: "trancher vite tout en gardant le cap du projet", en: "deciding fast while keeping the project on course" },
       },
     },
   },
