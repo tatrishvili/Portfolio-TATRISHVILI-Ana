@@ -184,12 +184,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     mission: {
       title: { fr: "Mon premier jeu *Unity*", en: "My first *Unity* game" },
       text: {
-        fr: "Tout est parti d'un cours de création de jeux sur le thème de la sphère. Je l'ai ensuite poursuivi pour le festival de mon école, dans un univers de bonbons inspiré des Mondes de Ralph.",
-        en: "It started in a game design class on the theme of spheres. I then kept working on it for my school's festival, in a candy world inspired by Wreck-It Ralph.",
+        fr: "Tout est parti d'un cours de création de jeux sur le thème de la sphère. Je l'ai ensuite poursuivi pour le Festival MMI, qui réunit les étudiants MMI de toute la France. Le jeu se déroule dans un univers de bonbons inspiré des Mondes de Ralph.",
+        en: "It started in a game design class on the theme of spheres. I then kept working on it for Festival MMI, which brings together MMI students from all over France. The game is set in a candy world inspired by Wreck-It Ralph.",
       },
       role: { fr: "développement Unity, interface, API et sons", en: "Unity development, UI, API and sound" },
       team: { fr: "projet de cours, poursuivi en solo", en: "class project, then continued solo" },
-      context: { fr: "festival de mon école (Festival MMI)", en: "my school's festival (Festival MMI)" },
+      context: { fr: "Festival MMI (festival national des étudiants MMI)", en: "Festival MMI (a national festival for MMI students)" },
       duration: { fr: "3 jours en plus du cours", en: "3 extra days after the class" },
       skills: ["unity", "csharp"],
     },
