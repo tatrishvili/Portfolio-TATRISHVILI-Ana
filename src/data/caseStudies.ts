@@ -40,6 +40,11 @@ export const SKILLS = {
   glb: { label: "GLB / glTF", letter: "G" },
   json: { label: "JSON", letter: "{ }" },
   https: { label: "HTTPS", letter: "H" },
+  discord: { label: "Discord", letter: "D" },
+  hermes: { label: "Hermes Agent", letter: "H" },
+  mcp: { label: "MCP", letter: "M" },
+  ical: { label: "iCal", letter: "i" },
+  systemd: { label: "systemd", letter: "S" },
 } satisfies Record<string, { label: string; file?: string; letter?: string }>;
 
 /** A skill used in a step, with an optional short note ("Git · fusion à la main"). */
@@ -437,6 +442,67 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       soft: {
         name: { fr: "Rapidité", en: "Speed" },
         text: { fr: "trancher vite tout en gardant le cap du projet", en: "deciding fast while keeping the project on course" },
+      },
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  "bot-edt": {
+    kind: { fr: "Projet perso · Automatisation", en: "Personal project · Automation" },
+    title: { fr: "Bot *EDT*", en: "Timetable *Bot*" },
+    logos: ["linux", "discord", "mcp", "ical"],
+    bubble: {
+      fr: "Un emploi du temps qui bouge sans arrêt… plus jamais de surprise !",
+      en: "A timetable that keeps changing… no more surprises!",
+    },
+    lines: {
+      0: { fr: "Cette fois, c'est un projet perso !", en: "This one's a personal project!" },
+      2: { fr: "Comment je l'ai mis en place :", en: "How I set it up:" },
+      3: { fr: "Il tourne en ce moment même.", en: "It's running right now." },
+      4: { fr: "Ce que ce projet m'a apporté :", en: "What this project gave me:" },
+    },
+    mission: {
+      title: { fr: "Ne plus rater *un changement de cours*", en: "Never miss *a timetable change*" },
+      text: {
+        fr: "Un assistant sur Discord qui surveille l'emploi du temps de l'université, me prévient dès qu'un cours change et répond à mes questions : « Quels cours j'ai demain ? », « Dans quelle salle j'ai WR505D ? »",
+        en: "A Discord assistant that watches the university timetable, tells me as soon as a class changes and answers my questions, such as \"What classes do I have tomorrow?\" or \"Which room is WR505D in?\"",
+      },
+      role: { fr: "conception, hébergement et configuration", en: "design, hosting and setup" },
+      team: { fr: "projet personnel", en: "personal project" },
+      context: { fr: "en dehors des cours", en: "outside of class" },
+      skills: ["discord", "ical"],
+    },
+    challenge: {
+      title: { fr: "Un service *toujours disponible*", en: "A service *that's always on*" },
+      text: {
+        fr: "Le bot devait tourner en continu, même ordinateur éteint, redémarrer seul après un redémarrage du serveur et lire le vrai emploi du temps de mon groupe.",
+        en: "The bot had to run around the clock, even with my computer off, come back on its own after a server reboot and read my group's real timetable.",
+      },
+      skills: [{ k: "systemd", note: { fr: "service", en: "service" } }],
+    },
+    approach: {
+      title: { fr: "Un agent IA *relié à de vrais outils*", en: "An AI agent *wired to real tools*" },
+      quests: [
+        { fr: "Le calendrier iCal de l'université, lu et comparé pour repérer chaque changement", en: "The university's iCal calendar, read and compared to spot every change" },
+        { fr: "Un agent Hermes connecté à Discord, avec des serveurs MCP pour l'emploi du temps et le serveur", en: "A Hermes agent connected to Discord, with MCP servers for the timetable and the server" },
+        { fr: "Un service systemd sur mon VPS, lancé au démarrage et maintenu après ma déconnexion", en: "A systemd service on my VPS that starts at boot and keeps running after I log out" },
+      ],
+      skills: ["ical", "hermes", "mcp", "discord", "systemd", "linux"],
+    },
+    result: {
+      title: { fr: "Un assistant *dans ma poche*", en: "An assistant *in my pocket*" },
+      wins: [
+        { fr: "Un message Discord à chaque changement d'emploi du temps", en: "A Discord message for every timetable change" },
+        { fr: "Des réponses sur mes cours, mes salles et mes horaires", en: "Answers about my classes, rooms and times" },
+        { fr: "Disponible sur ordinateur comme sur téléphone", en: "Available on my computer or my phone" },
+      ],
+      skills: ["discord", { k: "linux", note: { fr: "VPS", en: "VPS" } }],
+    },
+    gained: {
+      tech: ["hermes", "mcp", "discord", "ical", "systemd", "linux"],
+      soft: {
+        name: { fr: "Prise d'initiative", en: "Initiative" },
+        text: { fr: "repérer un problème du quotidien et construire un outil pour le résoudre", en: "spotting an everyday problem and building a tool to solve it" },
       },
     },
   },

@@ -16,14 +16,22 @@ import { MEDALLIONS } from "./world";
 export const projectOf = (id: string) => PROJECTS.find((p) => p.id === id) as Project;
 export const num = (i: number) => String(i + 1).padStart(2, "0");
 
-/** Placeholder drawing for a project Ana hasn't drawn a medallion for yet (a tiny bar chart). */
+/** Placeholder drawing for a project Ana hasn't drawn a medallion for yet
+ *  (a chat bubble holding a little calendar, made for the Bot EDT). */
 export function PlaceholderArt() {
   return (
     <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
       <circle cx="50" cy="50" r="50" fill="#D9F4FF" />
-      <rect x="27" y="52" width="12" height="24" rx="4" fill="#1265C5" />
-      <rect x="44" y="38" width="12" height="38" rx="4" fill="#00D4FF" />
-      <rect x="61" y="28" width="12" height="48" rx="4" fill="#A855F7" />
+      {/* chat bubble */}
+      <path d="M22 30 Q22 22 30 22 H70 Q78 22 78 30 V60 Q78 68 70 68 H44 L32 78 L34 68 H30 Q22 68 22 60 Z" fill="#A855F7" />
+      {/* calendar inside */}
+      <rect x="33" y="31" width="34" height="29" rx="4" fill="#FFFFFF" />
+      <rect x="33" y="31" width="34" height="8" rx="4" fill="#00D4FF" />
+      <rect x="38" y="43" width="6" height="5" rx="1.2" fill="#1265C5" />
+      <rect x="47" y="43" width="6" height="5" rx="1.2" fill="#1265C5" />
+      <rect x="56" y="43" width="6" height="5" rx="1.2" fill="#F369D5" />
+      <rect x="38" y="51" width="6" height="5" rx="1.2" fill="#1265C5" />
+      <rect x="47" y="51" width="6" height="5" rx="1.2" fill="#1265C5" />
     </svg>
   );
 }
