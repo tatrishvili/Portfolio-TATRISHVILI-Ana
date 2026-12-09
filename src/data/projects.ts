@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
     title: { fr: "Eco Carbone", en: "Eco Carbone" },
     desc: {
       fr: "Application full-stack pour mesurer son empreinte carbone au quotidien, avec défis, XP et badges pour rester motivé.",
-      en: "A full-stack app to measure your everyday carbon footprint, with daily quests, XP and badges to keep you going.",
+      en: "A full-stack app for tracking your daily carbon footprint, with challenges, XP and badges to keep you motivated.",
     },
     shots: [],
     tech: [
@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
       { label: "Symfony", icon: Server },
       { label: "MariaDB", icon: Database },
       { label: "API REST · JWT", icon: Lock },
-      { label: "Chart.js", icon: BarChart3 },
+      { label: "ApexCharts", icon: BarChart3 },
       { label: "SASS / SCSS", icon: Brush },
       { label: "Vue-i18n", icon: Code },
     ],
@@ -100,21 +100,21 @@ export const PROJECTS: Project[] = [
     tag: { fr: "site web · symfony", en: "website · symfony" },
     title: { fr: "Bubble & Glow", en: "Bubble & Glow" },
     desc: {
-      fr: "Site de services à domicile : on découvre les prestations et on réserve en quelques clics. Côté admin, une carte montre les adresses des clients.",
-      en: "A home-services website: browse the services and book in a few clicks. In the admin area, a map shows the clients' addresses.",
+      fr: "Site d'un institut de beauté à domicile : on découvre les prestations et on réserve en quelques clics. Côté administration, une carte affiche les adresses des clients.",
+      en: "A website for an at-home beauty service: browse the treatments and book in a few clicks. In the admin area, a map shows client addresses.",
     },
     shots: [
       {
         src: AccueilBubble,
         alt: "Page d'accueil Bubble & Glow",
         title: { fr: "Accueil", en: "Home" },
-        desc: { fr: "La page d'accueil, pensée pour comprendre l'offre d'un coup d'œil.", en: "The home page, designed to understand the offer at a glance." },
+        desc: { fr: "La page d'accueil, pensée pour comprendre l'offre d'un coup d'œil.", en: "The homepage, designed so the offer is clear at a glance." },
       },
       {
         src: CatalogueBubble,
         alt: "Catalogue de services Bubble & Glow",
         title: { fr: "Catalogue de services", en: "Services catalogue" },
-        desc: { fr: "Les prestations présentées clairement pour aider à choisir.", en: "Services presented clearly to help people choose." },
+        desc: { fr: "Les prestations présentées clairement pour aider à choisir.", en: "The treatments laid out clearly to help visitors choose." },
       },
       {
         src: ReservationBubble,
@@ -149,8 +149,8 @@ export const PROJECTS: Project[] = [
     tag: { fr: "jeu vidéo · unity", en: "video game · unity" },
     title: { fr: "Sugar Sphere", en: "Sugar Sphere" },
     desc: {
-      fr: "Jeu 3D multiplateforme sur Unity : univers gourmand, classement en ligne via ma propre API, jouable au doigt sur mobile.",
-      en: "A cross-platform 3D game in Unity: a candy world, an online leaderboard through my own API, playable by touch on mobile.",
+      fr: "Jeu 3D multiplateforme sous Unity : un univers gourmand, un classement en ligne via ma propre API, et des commandes tactiles sur mobile.",
+      en: "A cross-platform 3D game made in Unity, set in a candy world, with an online leaderboard running on my own API and touch controls on mobile.",
     },
     shots: [],
     tech: [
@@ -173,7 +173,7 @@ export const PROJECTS: Project[] = [
     title: { fr: "L'arbre magique", en: "The Magic Tree" },
     desc: {
       fr: "Bande dessinée interactive en 3D pour les enfants : un arbre au fil des quatre saisons, à explorer à 360° pour découvrir la faune locale.",
-      en: "An interactive 3D comic for children: a tree through the four seasons, explored in 360° to discover local wildlife.",
+      en: "An interactive 3D comic for children: a tree through the four seasons, to explore in 360° and discover local wildlife.",
     },
     shots: [],
     tech: [
@@ -194,8 +194,8 @@ export const PROJECTS: Project[] = [
     tag: { fr: "three.js · modélisation 3D", en: "three.js · 3D modelling" },
     title: { fr: "Salle H005", en: "Room H005" },
     desc: {
-      fr: "Une vraie salle de cours recréée en 3D, explorable dans le navigateur, avec un guide virtuel à mon image.",
-      en: "A real classroom rebuilt in 3D, explorable in the browser, with a virtual guide modelled on me.",
+      fr: "Une vraie salle de cours recréée en 3D et explorable dans le navigateur, avec un guide virtuel à mon image.",
+      en: "A real classroom rebuilt in 3D and explorable in the browser, with a virtual guide modelled on me.",
     },
     shots: [],
     tech: [
@@ -215,8 +215,8 @@ export const PROJECTS: Project[] = [
     tag: { fr: "datavisualisation · open data", en: "data visualisation · open data" },
     title: { fr: "Femmes & médias", en: "Women in the Media" },
     desc: {
-      fr: "Datavisualisation Open Data sur la place des femmes dans les médias audiovisuels français, conçue et mise en ligne en 3 jours, publiée sur data.gouv.fr.",
-      en: "An Open Data visualisation of women's representation in French audiovisual media, built and launched in 3 days, published on data.gouv.fr.",
+      fr: "Datavisualisation Open Data sur la place des femmes dans les médias audiovisuels français, conçue et mise en ligne en 3 jours, puis référencée sur data.gouv.fr.",
+      en: "An Open Data visualisation of women's representation in French broadcast media, designed and launched in 3 days, then listed on data.gouv.fr.",
     },
     shots: [
       {
@@ -225,12 +225,13 @@ export const PROJECTS: Project[] = [
         title: { fr: "Le site de datavisualisation", en: "The data visualisation site" },
         desc: {
           fr: "Les données Open Data nettoyées et mises en graphiques pour lire tendances et comparaisons.",
-          en: "Cleaned Open Data turned into charts that make trends and comparisons readable.",
+          en: "Cleaned Open Data turned into charts that make trends and comparisons easy to read.",
         },
       },
     ],
     tech: [
       { label: "JavaScript", icon: Code },
+      { label: "Chart.js", icon: BarChart3 },
       { label: "JSON", icon: FileJson },
       { label: "Apache", icon: Server },
       { label: "HTTPS", icon: ShieldCheck },
@@ -256,7 +257,7 @@ export const PROJECTS: Project[] = [
     title: { fr: "UTOPIA Cinema", en: "UTOPIA Cinema" },
     desc: {
       fr: "Identité visuelle complète pour un cinéma : logo, charte, pictogrammes et mockups.",
-      en: "A complete visual identity for a cinema: logo, brand guide, pictograms and mockups.",
+      en: "A complete visual identity for a cinema: logo, brand guidelines, pictograms and mockups.",
     },
     shots: [
       {
@@ -264,8 +265,8 @@ export const PROJECTS: Project[] = [
         alt: "Logo du cinéma UTOPIA",
         title: { fr: "Logo & animation", en: "Logo & animation" },
         desc: {
-          fr: "Logo minimaliste dessiné dans Illustrator autour du coquelicot, symbole de liberté d'expression. Typographie Demo Melody Groove Regular, pellicule de film pour lier tradition et modernité, et animation SVG avec un zoom fluide.",
-          en: "A minimalist Illustrator logo built around the poppy, a symbol of freedom of expression. Demo Melody Grotesque Regular typeface, a film strip bridging tradition and modernity, and a smooth-zooming SVG animation.",
+          fr: "Logo minimaliste dessiné sur Illustrator autour du coquelicot, symbole de la liberté d'expression. Typographie Demo Melody Groove Regular, pellicule de film pour relier tradition et modernité, et animation SVG avec un zoom fluide.",
+          en: "A minimalist logo drawn in Illustrator around the poppy, a symbol of freedom of expression. Demo Melody Groove Regular typeface, a film strip linking tradition and modernity, and an SVG animation with a smooth zoom.",
         },
       },
       {
@@ -273,8 +274,8 @@ export const PROJECTS: Project[] = [
         alt: "Charte graphique et moodboard UTOPIA",
         title: { fr: "Charte graphique & moodboard", en: "Brand guide & moodboard" },
         desc: {
-          fr: "Analyse sectorielle du cinéma UTOPIA, puis moodboard (2272 × 1278 px) mêlant couleurs écologiques (vert, jaune) et vintage (rouge, jaune) : une fusion réussie entre tradition et modernité.",
-          en: "A sector analysis of UTOPIA cinema, then a moodboard (2272 × 1278 px) mixing ecological colours (green, yellow) and vintage ones (red, yellow): tradition and modernity fused together.",
+          fr: "Analyse sectorielle du cinéma UTOPIA, puis un moodboard (2272 × 1278 px) qui mêle couleurs écologiques (vert, jaune) et vintage (rouge, jaune) pour associer tradition et modernité.",
+          en: "A sector analysis for UTOPIA cinema, then a moodboard (2272 × 1278 px) that mixes eco colours (green, yellow) with vintage ones (red, yellow) to bring tradition and modernity together.",
         },
       },
       {
@@ -282,8 +283,8 @@ export const PROJECTS: Project[] = [
         alt: "Pictogrammes UTOPIA",
         title: { fr: "Pictogrammes & design system", en: "Pictograms & design system" },
         desc: {
-          fr: "Pictogrammes vectorisés construits dans une grille pour la symétrie, respectant ergonomie et accessibilité. Un système de design cohérent, optimisé pour toutes les tailles d'affichage.",
-          en: "Vector pictograms built on a grid for symmetry, respecting ergonomics and accessibility. A coherent design system, optimised for every display size.",
+          fr: "Pictogrammes vectoriels construits sur une grille pour garantir la symétrie, dans le respect de l'ergonomie et de l'accessibilité. Un système cohérent, lisible à toutes les tailles d'affichage.",
+          en: "Vector pictograms built on a grid for symmetry, with ergonomics and accessibility in mind. A consistent system that stays readable at every display size.",
         },
       },
       {
@@ -291,8 +292,8 @@ export const PROJECTS: Project[] = [
         alt: "Mockups marketing UTOPIA",
         title: { fr: "Applications marketing", en: "Marketing applications" },
         desc: {
-          fr: "Mockups de supports marketing (chapeaux, sacs en tissu) ciblant un public jeune, avec zones de sécurité et règles d'utilisation de l'identité visuelle.",
-          en: "Marketing mockups (hats, tote bags) aimed at a young audience, with clear zones of protection and usage rules for the identity.",
+          fr: "Mockups de supports marketing (chapeaux, sacs en tissu) destinés à un public jeune, avec zones de protection et règles d'utilisation de l'identité visuelle.",
+          en: "Marketing mockups (hats, tote bags) aimed at a young audience, with clear-space rules and usage guidelines for the identity.",
         },
       },
     ],
@@ -311,8 +312,8 @@ export const PROJECTS: Project[] = [
     tag: { fr: "design graphique · photoshop", en: "graphic design · photoshop" },
     title: { fr: "Créations graphiques", en: "Graphic design work" },
     desc: {
-      fr: "Stickers de borne d'arcade, script Photoshop, dégradés expérimentaux et carte isométrique.",
-      en: "Arcade cabinet stickers, a Photoshop action, gradient experiments and an isometric map.",
+      fr: "Stickers pour une borne d'arcade, script d'action Photoshop, dégradés expérimentaux et carte isométrique.",
+      en: "Arcade cabinet stickers, a Photoshop action script, gradient experiments and an isometric map.",
     },
     shots: [
       {
@@ -320,8 +321,8 @@ export const PROJECTS: Project[] = [
         alt: "Stickers pour borne arcade MMI",
         title: { fr: "Stickers pour borne arcade", en: "Arcade cabinet stickers" },
         desc: {
-          fr: "Identité visuelle complète d'une borne d'arcade en esthétique Synthwave rétro-futuriste : palette de violets profonds et accents néon, modélisation 3D sur Blender pour visualiser le rendu, respect strict des gabarits techniques pour l'impression grand format.",
-          en: "A full identity for an arcade cabinet in retro-futurist Synthwave style: deep purples with neon accents, a 3D Blender model to preview the result, and strict compliance with the large-format print templates.",
+          fr: "Identité visuelle complète d'une borne d'arcade, dans une esthétique synthwave rétro-futuriste : violets profonds et touches de néon, modélisation 3D sur Blender pour prévisualiser le rendu, et respect strict des gabarits d'impression grand format.",
+          en: "A full visual identity for an arcade cabinet in a retro-futuristic synthwave style: deep purples with neon accents, a 3D Blender model to preview the result, and strict adherence to the large-format print templates.",
         },
       },
       {
@@ -329,17 +330,17 @@ export const PROJECTS: Project[] = [
         alt: "Polaroids générés par un script d'action",
         title: { fr: "Script d'action Photoshop", en: "Photoshop action script" },
         desc: {
-          fr: "Script générant automatiquement des polaroids personnalisés à partir d'images RAW : redimensionnement, filtres colorés, équilibrage de lumière, effets vintage et export automatique.",
-          en: "An action that automatically generates custom polaroids from RAW files: resizing, colour filters, light balancing, vintage effects and automatic export.",
+          fr: "Script qui génère automatiquement des polaroids personnalisés à partir de fichiers RAW : redimensionnement, filtres colorés, équilibrage de la lumière, effets vintage et export.",
+          en: "A Photoshop action that turns RAW files into custom polaroids automatically: resizing, colour filters, light balancing, vintage effects and export.",
         },
       },
       {
         src: CameraFx,
         alt: "Effet maquillage digital sur une forme de caméra",
-        title: { fr: "Effet « make-up digital »", en: "\u201CMake-up digital\u201D effect" },
+        title: { fr: "Effet « make-up digital »", en: "Digital make-up effect" },
         desc: {
-          fr: "À partir d'une simple forme de caméra : dégradés incrustés, lumières internes, textures, motifs et ombres portées — calques de réglage, modes de fusion et lumière combinés.",
-          en: "Starting from a plain camera shape: embedded gradients, inner light, textures, patterns and drop shadows — adjustment layers, blending modes and light combined.",
+          fr: "À partir d'une simple forme de caméra : dégradés incrustés, lumières internes, textures, motifs et ombres portées, obtenus en combinant calques de réglage, modes de fusion et effets de lumière.",
+          en: "Starting from a plain camera shape: inlaid gradients, inner glow, textures, patterns and drop shadows, built by combining adjustment layers, blending modes and lighting effects.",
         },
       },
       {
@@ -347,8 +348,8 @@ export const PROJECTS: Project[] = [
         alt: "Carte isométrique de personnalité",
         title: { fr: "Carte isométrique", en: "Isometric map" },
         desc: {
-          fr: "Carte isométrique au format A1 construite sur une grille géométrique : un îlot pour mon univers créatif autour du multimédia, deux autres pour mes passions, chacun avec ses symboles et sa palette.",
-          en: "An A1 isometric map built on a geometric grid: one island for my creative, multimedia world, two more for my passions — each with its own symbols and palette.",
+          fr: "Carte isométrique au format A1, construite sur une grille géométrique : un îlot pour mon univers créatif autour du multimédia et deux autres pour mes passions, chacun avec ses symboles et sa palette.",
+          en: "An A1 isometric map built on a geometric grid: one island for my creative, multimedia world and two more for my passions, each with its own symbols and palette.",
         },
       },
     ],
@@ -367,8 +368,8 @@ export const PROJECTS: Project[] = [
     tag: { fr: "maquette · UI", en: "mockup · UI" },
     title: { fr: "Bubble & Glow", en: "Bubble & Glow" },
     desc: {
-      fr: "Gabarit de la page d'accueil, pensé pour la navigation, la hiérarchie visuelle et l'accessibilité.",
-      en: "A homepage mockup built around navigation, visual hierarchy and accessibility.",
+      fr: "Maquette de la page d'accueil, pensée pour la navigation, la hiérarchie visuelle et l'accessibilité.",
+      en: "A homepage mockup designed around navigation, visual hierarchy and accessibility.",
     },
     shots: [
       {
@@ -376,8 +377,8 @@ export const PROJECTS: Project[] = [
         alt: "Maquette de la page d'accueil Bubble & Glow",
         title: { fr: "Page d'accueil", en: "Homepage" },
         desc: {
-          fr: "La maquette de la page d'accueil Bubble & Glow, pensée pour la navigation et la lisibilité.",
-          en: "The Bubble & Glow homepage mockup, built around navigation and readability.",
+          fr: "La maquette de la page d'accueil de Bubble & Glow, pensée pour la navigation et la lisibilité.",
+          en: "The Bubble & Glow homepage mockup, designed for easy navigation and readability.",
         },
       },
       {
@@ -385,8 +386,8 @@ export const PROJECTS: Project[] = [
         alt: "Moodboard Bubble & Glow",
         title: { fr: "Moodboard", en: "Moodboard" },
         desc: {
-          fr: "Recherche d'ambiance : palette et univers visuel posés avant la maquette.",
-          en: "Mood research: palette and visual world set before the mockup.",
+          fr: "Recherche d'ambiance : palette et univers visuel définis avant la maquette.",
+          en: "Mood research: the palette and visual world, defined before the mockup.",
         },
       },
     ],
