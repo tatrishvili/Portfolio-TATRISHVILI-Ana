@@ -88,9 +88,9 @@ function ProjectTrail() {
               <a href={`${asset("")}projets/${m.id}`} onClick={(e) => open(e, m.id)} className={`trail-link ${left ? "" : "flex-row-reverse"}`}>
                 <span className="trail-med"><MedallionDisc img={m.img} /></span>
                 <span className="trail-label">
-                  <span className="font-extrabold text-arctic"><b className="text-amber">{num(i)}</b>&nbsp; {p.title[lang]}</span>
+                  <span className="font-extrabold text-arctic"><b className="tag-num">{num(i)}</b>&nbsp; {p.title[lang]}</span>
                   <span className="text-[0.8rem] text-ice">{p.tag[lang]}</span>
-                  <span className="text-[0.8rem] font-extrabold text-sky">{t.map.l3.tap}</span>
+                  <span className="trail-tap text-[0.8rem] font-extrabold">{t.map.l3.tap}</span>
                 </span>
               </a>
             </li>

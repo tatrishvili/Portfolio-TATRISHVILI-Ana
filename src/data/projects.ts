@@ -2,9 +2,11 @@ import type { LucideIcon } from "lucide-react";
 import {
   BarChart3,
   BookOpen,
+  Bot,
   Box,
   Brush,
   CalendarCheck,
+  CalendarClock,
   Clapperboard,
   Code,
   Database,
@@ -69,6 +71,39 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "student-assistant",
+    icon: Bot,
+    bg: "bg-lilac",
+    rotate: "md:rotate-1",
+    tag: { fr: "projet perso · linux · automatisation", en: "personal project · linux · automation" },
+    title: { fr: "Student Assistant", en: "Student Assistant" },
+    desc: {
+      fr: "Un assistant personnel qui tourne 24 h/24 sur mon propre VPS et à qui je parle sur Discord. Il connaît mon emploi du temps, m'indique quel bus prendre avec les retards en direct et règle un vrai réveil sur mon iPhone avant mon premier cours.",
+      en: "A personal assistant running 24/7 on my own VPS that I talk to on Discord. It knows my timetable, tells me which bus to take with live delays, and sets a real alarm on my iPhone before my first class.",
+    },
+    shots: [],
+    tech: [
+      { label: "Linux (Debian)", icon: Terminal },
+      { label: "systemd", icon: CalendarClock },
+      { label: "Python", icon: Code },
+      { label: "MCP", icon: Layers },
+      { label: "GTFS / GTFS-RT", icon: MapPin },
+      { label: "Discord API", icon: Bot },
+      { label: "iOS Shortcuts", icon: Wand2 },
+      { label: "Apache", icon: Server },
+      { label: "OpenRouter", icon: Globe },
+      { label: "Secrets · .env", icon: ShieldCheck },
+    ],
+    links: [
+      {
+        href: "https://github.com/tatrishvili/student-assistant",
+        kind: "data",
+        label: { fr: "Le code sur GitHub", en: "The code on GitHub" },
+        external: true,
+      },
+    ],
+  },
   {
     id: "eco-carbone",
     icon: Leaf,

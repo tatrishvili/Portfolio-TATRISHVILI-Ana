@@ -111,7 +111,7 @@ export default function WorldMap({ level, visited, onJump }: { level: number; vi
   };
 
   return (
-    <div ref={worldRef} className="map-world" data-intro={stage0} style={{ aspectRatio: `${WORLD.w} / ${WORLD.h}` }}>
+    <div ref={worldRef} className="map-world" data-intro={stage0} data-hover={hover !== null ? "" : undefined} style={{ aspectRatio: `${WORLD.w} / ${WORLD.h}` }}>
       {/* ---------- 1. the SVG layer ---------- */}
       <svg viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} className="absolute inset-0 h-full w-full" role="img" aria-label={t.map.artLabel}>
         {GLOWS.map((g, i) => <Glow key={i} id={`glow-${i}`} color={g.c} cx={g.cx} cy={g.cy} r={g.r} opacity={g.o} />)}
@@ -207,7 +207,7 @@ export default function WorldMap({ level, visited, onJump }: { level: number; vi
         <a
           key={m.id}
           href={`${asset("")}projets/${m.id}`}
-          className={`tower-label tower-label-link ${hover === i ? "is-active" : ""}`}
+          className={`tower-label tower-label-link tag-${m.labelSide} ${hover === i ? "is-active" : ""}`}
           style={{ left: px(m.label[0]), top: py(m.label[1]) }}
           aria-hidden
           tabIndex={-1}
@@ -215,7 +215,7 @@ export default function WorldMap({ level, visited, onJump }: { level: number; vi
           onMouseLeave={hide}
           onClick={(e) => open(e, m.id)}
         >
-          <b>{num(i)}</b> {projectOf(m.id).title[lang]} <span className="text-sky">→</span>
+          <b>{num(i)}</b> {projectOf(m.id).title[lang]}
         </a>
       ))}
       {/* ---------- the five glass cards ----------
