@@ -1188,3 +1188,32 @@
 .xp-seg::after, .step-seg::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 28px; transform: translateY(-50%); }
 /* narrow computer windows: the end card's label may wrap again (never under the button) */
 @media (min-width: 1024px) and (max-width: 1199px) { .csx-end .csx-kicker { white-space: normal; } }
+
+/* ---------- projects section: preview card on top, pink instead of orange ----------
+   While a project is hovered, the "Mes projets" card shows its preview: it must sit above
+   the other name tags and medallions (only the hovered medallion stays in front of it).
+   The pin's tip ("Cliquez sur un médaillon...") fades out meanwhile, as the medallion covers it. */
+.map-world[data-hover] .map-card { z-index: 14; }
+.map-world .med-link:hover,
+.map-world .med-link:focus-visible { z-index: 15; }
+.map-world .map-pin-hint { transition: opacity 0.2s; }
+.map-world[data-hover] .map-pin-hint { opacity: 0; }
+/* name tags (Ana's example): dark pill, sky-blue outline, light pink number, white name.
+   Contrast on the dark pill: pink number #FF9FE5 ≈ 10:1, white name ≈ 19:1 (WCAG AAA). */
+.tower-label {
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid #42B8FF;
+  background: rgb(2 13 41 / 0.92);
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 0 12px -4px rgb(66 184 255 / 0.8);
+}
+.tower-label b, .tag-num { color: #FF9FE5; margin-right: 0.3em; font-weight: 800; }
+/* name tags sit beside their medallion, vertically centred (the label point is the medallion side) */
+.map-world .tower-label.tag-left { transform: translate(-100%, -50%); }
+.map-world .tower-label.tag-right { transform: translateY(-50%); }
+.tower-label-link:hover { border-color: #FF9FE5; box-shadow: 0 0 14px -2px rgb(243 105 213 / 0.7); }
+/* mobile trail: same look as the desktop tags */
+.trail-label { border: 1.5px solid #42B8FF; background: rgb(2 13 41 / 0.92); box-shadow: 0 0 12px -4px rgb(66 184 255 / 0.8); }
+.trail-tap { color: var(--color-sky); }
+.trail-label .tag-num { margin-right: 0; }

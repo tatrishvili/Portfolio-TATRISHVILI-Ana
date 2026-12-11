@@ -94,17 +94,22 @@ export const TILES: { level: number; a: Art }[] = [
 ];
 
 /** Project medallions (Ana's round drawings), newest first: 01 → 07 along the path.
- *  The positions are the 7 drawn spots on the path; the projects take them in order.
+ *  The 7 spots are spread evenly along the projects path (every ~278 world units of path,
+ *  measured on the curve), so no medallion is squeezed against another one or the contact island.
+ *  Each spot = the medallion's CENTRE + the side of its name tag (the free side, away from the
+ *  neighbours and the « Mes projets » card).
  *  01 (Student Assistant) is Ana's Edna drawing, exported from the Figma frame "example-EDT-final". */
-const SPOTS: { x: number; y: number; label: Pt; labelSide: "left" | "right" }[] = [
-  { x: 384, y: 2645, label: [308, 2627], labelSide: "left" },
-  { x: 462, y: 2877, label: [227, 2881], labelSide: "left" },
-  { x: 694, y: 2955, label: [805, 2919], labelSide: "right" },
-  { x: 945, y: 3064, label: [1090, 3040], labelSide: "right" },
-  { x: 912, y: 3280, label: [1090, 3366], labelSide: "right" },
-  { x: 700, y: 3430, label: [874, 3493], labelSide: "right" },
-  { x: 680, y: 3620, label: [604, 3602], labelSide: "left" },
+export const MEDALLION_SIZE = 144;
+const SPOTS: { cx: number; cy: number; side: "left" | "right" }[] = [
+  { cx: 569, cy: 2632, side: "right" },
+  { cx: 428, cy: 2826, side: "left" },
+  { cx: 656, cy: 2970, side: "left" },
+  { cx: 918, cy: 3064, side: "right" },
+  { cx: 1054, cy: 3247, side: "right" },
+  { cx: 836, cy: 3417, side: "right" },
+  { cx: 639, cy: 3572, side: "left" },
 ];
+const TAG_GAP = 16;
 export const MEDALLIONS: { id: string; img: string | null; x: number; y: number; label: Pt; labelSide: "left" | "right" }[] = [
   { id: "student-assistant", img: "med7" },
   { id: "eco-carbone", img: "med1" },
@@ -113,8 +118,12 @@ export const MEDALLIONS: { id: string; img: string | null; x: number; y: number;
   { id: "sae402", img: "med4" },
   { id: "h005", img: "med5" },
   { id: "dataviz", img: "med6" },
-].map((m, i) => ({ ...m, ...SPOTS[i] }));
-export const MEDALLION_SIZE = 156;
+].map((m, i) => {
+  const { cx, cy, side } = SPOTS[i];
+  const r = MEDALLION_SIZE / 2;
+  // label = the point where the tag touches the medallion side, vertically centred (see .tag-left / .tag-right)
+  return { ...m, x: cx - r, y: cy - r, label: [side === "left" ? cx - r - TAG_GAP : cx + r + TAG_GAP, cy] as Pt, labelSide: side };
+});
 
 /** Where each level's glass card sits (top-left corner + width). */
 export const CARDS: Record<number, { x: number; y: number; w: number }> = {

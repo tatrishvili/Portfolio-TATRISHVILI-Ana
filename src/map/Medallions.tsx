@@ -127,7 +127,7 @@ export function ProjectPreview({ index }: { index: number }) {
     <>
       <p className="level-chip">{num(index)} · {t.map.l3.badge}</p>
       <p className="map-h3">{p.title[lang]}</p>
-      <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#FFECA2]">{p.tag[lang]}</p>
+      <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#FFB3EE]">{p.tag[lang]}</p>
       <p className="map-text text-sm">{p.desc[lang]}</p>
       <div className="flex flex-wrap gap-1.5">
         {p.tech.slice(0, 4).map((x) => <span key={x.label} className="glass-chip">{x.label}</span>)}
